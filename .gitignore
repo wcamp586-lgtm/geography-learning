@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+/经纬记.html
+/经纬记-离线版.zip
+/RELEASE-SHA256.json
+/个人数据/
+/work/
+.env
+.env.*
