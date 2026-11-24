@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { appendFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { openBrowser } from './platform.mjs'
 
 const APP_ID = 'jingweiji-local-vault'
 const APP_URL = 'http://127.0.0.1:17688/'
@@ -28,12 +29,7 @@ async function isHealthy() {
 }
 
 function openDefaultBrowser() {
-  const child = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', APP_URL], {
-    detached: true,
-    stdio: 'ignore',
-    windowsHide: true,
-  })
-  child.unref()
+  openBrowser(APP_URL)
 }
 
 async function main() {

@@ -4,29 +4,54 @@
 
 ## 从源码运行
 
-使用 Node.js 24 LTS，在仓库根目录执行。
+使用 Node.js 22.13 或更新版本，在仓库根目录执行。
 
-```powershell
+```bash
 npm ci
 npm run dev
 ```
 
 要生成单文件 HTML，运行 `npm run build`，输出位于 `dist/index.html`。
 
-## 推荐使用
+## 一键启动（推荐）
 
-使用本机数据服务前，从构建输出复制一份根目录 HTML，再执行安装脚本。
-
-```powershell
-npm.cmd ci
-npm.cmd run build
-Copy-Item -LiteralPath .\dist\index.html -Destination .\经纬记.html
-powershell -ExecutionPolicy Bypass -File .\scripts\install-local.ps1
+```bash
+npm ci
+npm start
 ```
 
-安装脚本会把程序放到当前用户“文档\经纬记”，保留其中已有的 `个人数据`，并在桌面建立“经纬记”快捷方式。以后只双击这个快捷方式。快捷方式通过系统命令外壳调用安装目录内固定的 Node 运行时，由本地启动器静默启动数据服务，再用默认浏览器打开 `http://127.0.0.1:17688/`；脚本、样式、地图与题库仍全部内嵌，断网也能训练。
+`npm start` 会在源码有改动时自动重新构建，静默启动本机数据服务，然后用系统默认浏览器打开 `http://127.0.0.1:17688/`。学习进度写入仓库下的 `个人数据/`，断网也能训练。
 
-不要把根目录 `经纬记.html` 当成日常入口。直接双击 HTML 仍可作为应急只用版，但它只能写浏览器缓存，不具备跨浏览器和清理缓存后的自动恢复。
+数据服务在后台运行，不随终端窗口关闭而停止。需要停止时，在另一个终端执行：
+
+```bash
+pkill -f "local-runtime/server.mjs"
+```
+
+## 单文件双击模式
+
+构建产物 `dist/index.html` 是一个完全自包含的单文件应用，**双击即可在浏览器中打开使用**，不需要 Node、不需要本地服务、不需要安装。
+
+这个模式下进度只保存在浏览器缓存里：清理浏览器数据或换浏览器会丢失。因此：
+
+- 日常学习建议用 `npm start`，进度由电脑文件保管，可自动备份、可恢复；
+- 单文件模式适合临时查看、快速过一遍，或在没有安装环境的机器上应急使用。
+
+## 安装到固定目录
+
+需要固定入口（桌面快捷方式、稳定的数据目录）时，执行：
+
+```bash
+npm run build
+npm run install:local:shortcut
+```
+
+安装脚本会把程序放到用户文档目录下的 `经纬记` 文件夹，保留其中已有的 `个人数据`，并在桌面建立启动入口。
+
+- macOS / Linux：桌面生成 `启动经纬记.command`，双击即用；
+- Windows：桌面生成 `经纬记.lnk`，双击即用。
+
+安装目录内固定一份 Node 运行时（优先硬链接，失败则复制），以后不依赖系统 PATH。Windows 用户也可以继续使用原有的 `npm run install:local:windows`（PowerShell 版安装脚本），两条链路产出同样的目录结构。
 
 ## 学习路径
 
@@ -59,7 +84,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-local.ps1
 
 ## 电脑数据保险箱
 
-权威数据固定保存在“文档\经纬记\个人数据”。浏览器 `localStorage` 只是可丢弃缓存，因此：
+权威数据固定保存在安装目录的 `个人数据`（用 `npm start` 时位于仓库目录，用安装脚本时位于用户文档目录的 `经纬记/个人数据`）。浏览器 `localStorage` 只是可丢弃缓存，因此：
 
 - 清理 Chrome、Edge 等浏览器数据后，重新从桌面快捷方式打开会恢复同一份进度；
 - 换用本机另一浏览器，也会读取同一份电脑进度；
@@ -96,25 +121,31 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-local.ps1
 
 ## 开发与复验
 
-```powershell
-npm.cmd install
-npm.cmd run check:data
-npm.cmd test
-npm.cmd run lint
-npm.cmd run build
+```bash
+npm install
+npm run check:data
+npm test
+npm run lint
+npm run build
 ```
 
-构建结果是单文件 `dist/index.html`。交付前将其复制为根目录 `经纬记.html`；正式个人使用再通过安装脚本把 HTML、本机服务和固定 Node 运行时放到稳定目录。
+或者一条命令跑完整门禁（含 `file://` 协议下的真实浏览器验证）：
 
-正式打包可运行 `npm.cmd run release`：它会执行全门禁、连续构建两次验证确定性、复制 HTML，并把安装脚本、本机服务、README 和架构说明一并生成离线 zip 与 `RELEASE-SHA256.json`。
+```bash
+npm run verify
+```
+
+构建结果是单文件 `dist/index.html`，双击即可运行。正式个人使用再通过安装脚本把 HTML、本机服务、跨平台启动器和固定 Node 运行时放到稳定目录。
+
+正式打包可运行 `npm run release`：它会执行全门禁、连续构建两次验证确定性、复制 HTML，并把安装脚本、本机服务、README 和架构说明一并生成离线 zip 与 `RELEASE-SHA256.json`。
 
 数据流、学习状态机、本地事务、发布门禁与已知缺口见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。
 
 此前 130 分钟资格耐久测试以真实 `file://` 交付件为主入口；1.2.0 另增加本机保险箱的原子保存、日志链、并发冲突、损坏恢复、清浏览器与跨浏览器专项门禁：
 
-```powershell
-npm.cmd run soak:dry
-npm.cmd run soak
+```bash
+npm run soak:dry
+npm run soak
 ```
 
 默认资格运行不少于 7,800 秒，记录健康探针、真实 UI 交互、控制台与页面错误、CDP 性能指标、导出/清空/导入、刷新与重启、后台计时、隔离故障注入、状态哈希和最终报告。证据写入工作区 `work/soak/<run-id>/`，不混入交付目录。

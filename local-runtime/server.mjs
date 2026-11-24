@@ -1,9 +1,9 @@
-import { spawn } from 'node:child_process'
 import { appendFile, mkdir, readFile } from 'node:fs/promises'
 import http from 'node:http'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { createVaultStore, VaultConflictError } from './vault-core.mjs'
+import { openFolder } from './platform.mjs'
 
 export const APP_ID = 'jingweiji-local-vault'
 export const APP_VERSION = '1.2.0'
@@ -126,6 +126,7 @@ export async function createLocalServer({
           version: APP_VERSION,
           startedAt,
           dataPath: status.dataPath,
+          dataRoot: path.resolve(dataRoot),
           stateHash: status.stateHash,
           auditIntegrity: status.auditIntegrity,
         })
@@ -165,12 +166,16 @@ export async function createLocalServer({
           jsonResponse(response, 403, { ok: false, error: 'folder_open_disabled' })
           return
         }
-        const child = spawn('explorer.exe', [path.resolve(dataRoot)], {
-          detached: true,
-          stdio: 'ignore',
-          windowsHide: false,
-        })
-        child.unref()
+        try {
+          openFolder(dataRoot)
+        } catch (error) {
+          jsonResponse(response, 400, {
+            ok: false,
+            error: 'folder_open_failed',
+            message: error instanceof Error ? error.message : '无法打开数据目录。',
+          })
+          return
+        }
         jsonResponse(response, 200, { ok: true, dataPath: path.resolve(dataRoot) })
         return
       }

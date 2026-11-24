@@ -4,7 +4,7 @@
 
 经纬记是 single-machine local-first 应用。题库、地图、学习状态机和界面全部打进一个 HTML；本机 Node 服务只监听 `127.0.0.1:17688`，负责文件持久化。没有账号、远端服务器、遥测、广告或外网接口。
 
-浏览器不是权威数据库，`文档\经纬记\个人数据` 才是。这个取舍放弃跨电脑同步和重装系统恢复，换来清浏览器数据、换本机浏览器都不丢进度，同时保持断网可用和最小隐私面。
+浏览器不是权威数据库，安装目录下的 `个人数据` 才是。这个取舍放弃跨电脑同步和重装系统恢复，换来清浏览器数据、换本机浏览器都不丢进度，同时保持断网可用和最小隐私面。
 
 ## 数据流
 
@@ -74,15 +74,25 @@ append + fsync 操作日志（previousEntryHash -> entryHash）
 - 只绑定 `127.0.0.1`，不监听局域网地址；
 - 校验 Host 与 Origin，仅允许同端口 loopback 页面调用；
 - HTML 使用 CSP、`X-Frame-Options: DENY`、`no-referrer` 与 `nosniff`；
-- 桌面快捷方式以系统 `cmd.exe` 为稳定入口，调用固定安装目录的 Node 运行时和 `desktop-launcher.mjs`；启动器复用已运行服务，避免重复进程，不依赖隐藏 PowerShell或执行策略绕过；
-- 安装时优先为系统 Node 建立硬链接，失败才复制 `node.exe`，以后不依赖 PATH 或当前工程目录；
+- 平台相关的外壳调用（打开浏览器、打开数据目录）统一收敛在 `local-runtime/platform.mjs`：Windows 用 `cmd.exe start` 与 `explorer.exe`，macOS 用 `open`，Linux 用 `xdg-open`；
+- 桌面入口调用固定安装目录的 Node 运行时与 `launch-jingweiji.mjs`；启动器复用已运行服务，避免重复进程，不依赖隐藏窗口或脚本执行策略绕过；
+- 安装时优先为系统 Node 建立硬链接，失败才复制，Windows 下为 `node.exe`，其他平台为 `node`；以后不依赖 PATH 或当前工程目录；
 - 浏览器清理和切换已纳入专项测试；删除安装目录、磁盘损坏和系统重装不在恢复承诺内。
+
+## 单文件交付形态
+
+`dist/index.html` 是完全自包含的单文件应用：不引用外部脚本、样式、字体或接口，`file://` 协议下可完整运行。构建产物有两种用法：
+
+- **双击即用**：直接打开 HTML。此时没有本机服务，客户端按 origin 探测不到保险箱，自动降级为浏览器缓存存储，并在界面顶部明确提示「当前没有连接电脑数据保险箱」。适合临时查看与应急使用。
+- **本机服务模式**：`npm start` 或安装后的桌面入口。此时权威进度由电脑文件保管，具备原子保存、日志链与自动备份。
+
+跨平台外壳差异（`explorer.exe` / `rundll32.exe` / PowerShell 脚本）都封装在 `platform.mjs` 与两个 Node 启动脚本里，Windows 保留原有 PowerShell 脚本作为并行入口。
 
 ## 发布门禁
 
-1. `npm.cmd run verify` 全绿。
+1. `npm run verify` 全绿（含 `file://` 协议下的真实浏览器验证）。
 2. 连续两次生产构建的 HTML 哈希一致。
-3. `dist/index.html` 与根目录 `经纬记.html` 哈希一致。
+3. `dist/index.html` 与交付的 `经纬记.html` 哈希一致。
 4. 单文件不得引用外部脚本、样式、字体或接口。
 5. 90 秒 dry-run 通过后，执行不少于 7,800 秒的资格 soak。Headless 的合成可见性证据只能作为事件路径检查；真实 `visible → hidden → visible` 必须在具备交互桌面的 `--headed` 环境中另行证明，无法建立前置条件时不得冒充通过。
 6. 资格报告必须包含真实 `file://` 主入口、localhost 对照、持久化重开、导入导出哈希、移动视口、故障隔离、控制台、CDP/进程指标和测试工具哈希。
