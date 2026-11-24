@@ -1,0 +1,6 @@
+[submodule "jingweiji"]
+	path = jingweiji
+	url = https://github.com/wcamp586-lgtm/jingweiji.git
+[submodule "xingtu-expedition"]
+	path = xingtu-expedition
+	url = https://github.com/wcamp586-lgtm/xingtu-expedition.git
