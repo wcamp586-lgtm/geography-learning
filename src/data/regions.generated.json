@@ -265,7 +265,92 @@
       "centroid": [
         119.494233,
         32.964227
-      ]
+      ],
+      "content": {
+        "character": "长江横贯东西、大运河纵贯南北的东部大省：鱼米之乡，淮盐与棉织曾冠绝全国",
+        "etymology": "省名取江宁、苏州二府之首字而得，简称「苏」。清康熙六年（1667）建省，此后江苏之名沿用至今。",
+        "landmarks": [
+          "苏州园林、大运河与瘦西湖（世界遗产）",
+          "南京明孝陵与中山陵",
+          "黄海湿地与盐城麋鹿保护区",
+          "周庄、同里、甪直等江南水乡古镇"
+        ],
+        "anchors": [
+          {
+            "text": "东濒黄海，东南隔江与上海、浙江相望",
+            "kind": "position"
+          },
+          {
+            "text": "北接山东，西连安徽",
+            "kind": "neighbor",
+            "neighbor": "370000",
+            "direction": "north"
+          },
+          {
+            "text": "西南邻安徽",
+            "kind": "neighbor",
+            "neighbor": "340000",
+            "direction": "southwest"
+          },
+          {
+            "text": "南邻浙江",
+            "kind": "neighbor",
+            "neighbor": "330000",
+            "direction": "south"
+          },
+          {
+            "text": "东南与上海隔江相望",
+            "kind": "neighbor",
+            "neighbor": "310000",
+            "direction": "southeast"
+          },
+          {
+            "text": "长江横穿东西，大运河纵贯南北，两条水动脉把全省串成一片",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "安徽省——同样以「江」开头，一南一西紧邻",
+          "江西省——同样南接福建，但一个在浙江之西、一个在浙江之南"
+        ],
+        "mentions": [
+          "江苏",
+          "安徽",
+          "山东",
+          "上海",
+          "浙江",
+          "南京",
+          "苏州",
+          "扬州",
+          "盐城",
+          "江西",
+          "福建",
+          "江宁"
+        ],
+        "sources": [
+          {
+            "url": "https://www.jiangsu.gov.cn/col/col88747/index.html",
+            "note": "江苏省人民政府「江苏概况」",
+            "keywords": [
+              "取江宁、苏州二府之首字而得名",
+              "长江横穿东西，大运河纵贯南北",
+              "鱼米之乡",
+              "东濒黄海，北接山东，西连安徽",
+              "东南与上海、浙江接壤"
+            ]
+          },
+          {
+            "url": "https://www.jiangsu.gov.cn/col/col88750/index.html",
+            "note": "江苏省人民政府「政区沿革」",
+            "keywords": [
+              "江苏建省始于康熙六年",
+              "目前全省共有设区市13个"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "330000",
@@ -3646,7 +3731,91 @@
       "centroid": [
         118.848164,
         31.925782
-      ]
+      ],
+      "content": {
+        "character": "六朝古都、十代都会：明初定都于此，南京之名由此而生；钟山龙盘、石头虎踞",
+        "etymology": "明初朱元璋称帝，定都于此，置南京之号——这是南京地名之始，此后与北京并称两京",
+        "landmarks": [
+          "明孝陵、中山陵与六朝古都城垣",
+          "秦淮河、夫子庙与阅江楼",
+          "玄武湖、栖霞山与鸡鸣寺"
+        ],
+        "anchors": [
+          {
+            "text": "东北是扬州，东邻常州与镇江",
+            "kind": "neighbor",
+            "neighbor": "321000",
+            "direction": "northeast"
+          },
+          {
+            "text": "西隔滁州与安徽相望",
+            "kind": "neighbor",
+            "neighbor": "341100",
+            "direction": "northwest"
+          },
+          {
+            "text": "南接马鞍山与宣城",
+            "kind": "neighbor",
+            "neighbor": "340500",
+            "direction": "southwest"
+          },
+          {
+            "text": "东接镇江",
+            "kind": "neighbor",
+            "neighbor": "321100",
+            "direction": "east"
+          },
+          {
+            "text": "长江从城西北掠过，大桥把南北连成一体",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "镇江市——在南京东侧隔江相望，也是一座运河与长江交汇的城",
+          "常州市——在南京东南，同属苏南工商业重镇"
+        ],
+        "mentions": [
+          "南京",
+          "北京",
+          "扬州",
+          "常州",
+          "镇江",
+          "滁州",
+          "马鞍山",
+          "宣城",
+          "安徽",
+          "秦淮",
+          "玄武",
+          "栖霞"
+        ],
+        "sources": [
+          {
+            "url": "https://www.nanjing.gov.cn/zjnj/lsyg/",
+            "note": "南京市人民政府「历史沿革」（市志办）",
+            "keywords": [
+              "南京是中国四大古都之一",
+              "六朝古都",
+              "十代都会",
+              "这不仅是南京地名之始",
+              "定南京为首都",
+              "钟山龙盘，石头虎踞"
+            ]
+          },
+          {
+            "url": "https://www.nanjing.gov.cn/zdgk/201202/t20120229_1055628.html",
+            "note": "南京市人民政府「市政府关于加快旅游产业发展的意见」",
+            "keywords": [
+              "明孝陵",
+              "中山陵",
+              "阅江楼",
+              "夫子庙",
+              "玄武湖"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320200",
@@ -3683,7 +3852,87 @@
       "centroid": [
         120.080328,
         31.521983
-      ]
+      ],
+      "content": {
+        "character": "太湖明珠、江南盛地：秦汉建县后名称两千年未改；近代民族工商业发祥地",
+        "etymology": "无锡之名素有四说，市档案史志馆的研究认为其中一说更接近史实：无锡一带古为旧吴故都，秦汉建县时依当地语音定名，此名沿用至今未改",
+        "landmarks": [
+          "鼋头渚与太湖佳绝处",
+          "惠山古镇与寄畅园",
+          "清名桥古运河与南长街",
+          "灵山胜境与拈花湾"
+        ],
+        "anchors": [
+          {
+            "text": "东邻苏州，西接常州",
+            "kind": "neighbor",
+            "neighbor": "320500",
+            "direction": "east"
+          },
+          {
+            "text": "北隔长江与泰州相望",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "north"
+          },
+          {
+            "text": "南濒太湖，与湖州接壤",
+            "kind": "neighbor",
+            "neighbor": "330500",
+            "direction": "south"
+          },
+          {
+            "text": "西南是安徽宣城",
+            "kind": "neighbor",
+            "neighbor": "341800",
+            "direction": "southwest"
+          },
+          {
+            "text": "西北是常州",
+            "kind": "neighbor",
+            "neighbor": "320400",
+            "direction": "west"
+          }
+        ],
+        "confusables": [
+          "常州市——名字都带三点水，一个在西一个在东",
+          "苏州市——同在太湖之东，一个园林一个工商"
+        ],
+        "mentions": [
+          "无锡",
+          "苏州",
+          "常州",
+          "泰州",
+          "湖州",
+          "宣城",
+          "安徽",
+          "惠山"
+        ],
+        "sources": [
+          {
+            "url": "https://www.wuxi.gov.cn/doc/2025/10/09/4661391.shtml",
+            "note": "无锡市人民政府「“无锡”地名考释完成，“吴墟说”更为可信」",
+            "keywords": [
+              "四种主流观点",
+              "秦汉建县时，中央政府遂定名无锡县",
+              "从未更改",
+              "2200多年而不变"
+            ]
+          },
+          {
+            "url": "https://www.wuxi.gov.cn/doc/2024/09/24/3846973.shtml",
+            "note": "无锡市人民政府「景区名录」",
+            "keywords": [
+              "无锡鼋头渚风景区",
+              "无锡惠山古镇景区",
+              "无锡市清名桥古运河景区",
+              "无锡灵山景区"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320300",
@@ -3723,7 +3972,84 @@
       "centroid": [
         117.522638,
         34.354254
-      ]
+      ],
+      "content": {
+        "character": "五省通衢的淮海中心城市：京沪与陇海铁路在此交叉，汉墓汉兵马俑汉画像石合称「汉代三绝」",
+        "etymology": "三国时曹操迁徐州刺史部于此，州名始属此地；宋、元、明、清各代均置徐州，沿用至今",
+        "landmarks": [
+          "戏马台、放鹤亭与燕子楼",
+          "龟山汉墓与狮子山楚王陵",
+          "淮海战役烈士纪念塔",
+          "大风歌碑与城下城遗址"
+        ],
+        "anchors": [
+          {
+            "text": "东接连云港，南临宿迁",
+            "kind": "neighbor",
+            "neighbor": "320700",
+            "direction": "east"
+          },
+          {
+            "text": "北接山东的枣庄与济宁",
+            "kind": "neighbor",
+            "neighbor": "370400",
+            "direction": "north"
+          },
+          {
+            "text": "西南是安徽的淮北与宿州",
+            "kind": "neighbor",
+            "neighbor": "340600",
+            "direction": "southwest"
+          },
+          {
+            "text": "西北越过微山湖就是山东菏泽",
+            "kind": "neighbor",
+            "neighbor": "371700",
+            "direction": "northwest"
+          },
+          {
+            "text": "东北与临沂相接，苏鲁豫皖四省在这里交汇",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "枣庄市——在徐州正北，同样是煤城，名字只差一字",
+          "宿州市——都在淮北，与徐州同属淮海经济区"
+        ],
+        "mentions": [
+          "徐州",
+          "连云港",
+          "宿迁",
+          "枣庄",
+          "济宁",
+          "淮北",
+          "宿州",
+          "菏泽",
+          "临沂",
+          "山东",
+          "安徽"
+        ],
+        "sources": [
+          {
+            "url": "https://www.xz.gov.cn/005/005001/20200903/5f4e2c0e-c35d-41a9-8723-a42e26accabf.html",
+            "note": "徐州市人民政府「徐州概况」",
+            "keywords": [
+              "徐州古称彭城",
+              "汉代三绝",
+              "五省通衢",
+              "彭城自始称徐州",
+              "淮海经济区中心城市",
+              "国家历史文化名城",
+              "戏马台",
+              "放鹤亭",
+              "燕子楼",
+              "大风歌碑"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320400",
@@ -3760,7 +4086,77 @@
       "centroid": [
         119.641565,
         31.622973
-      ]
+      ],
+      "content": {
+        "character": "三吴重镇、江南名城：季札封邑所在，历朝为郡州府治；淹城遗址与天宁寺一古一今",
+        "etymology": "春秋末吴王寿梦第四子季札封邑于此，此后历代为郡、州、路、府治所；隋文帝开皇九年（589）始有常州之称",
+        "landmarks": [
+          "春秋淹城遗址（全国重点文物保护单位）",
+          "天宁禅寺与天宁宝塔",
+          "茅山（道教上清派发源地）",
+          "天目湖与南山竹海"
+        ],
+        "anchors": [
+          {
+            "text": "西邻南京，东接无锡",
+            "kind": "neighbor",
+            "neighbor": "320200",
+            "direction": "east"
+          },
+          {
+            "text": "北邻泰州",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "northeast"
+          },
+          {
+            "text": "西北是镇江，隔太湖相望",
+            "kind": "neighbor",
+            "neighbor": "321100",
+            "direction": "northwest"
+          },
+          {
+            "text": "西南与安徽宣城接壤",
+            "kind": "neighbor",
+            "neighbor": "341800",
+            "direction": "southwest"
+          },
+          {
+            "text": "京杭大运河穿城而过，是苏南水陆要冲",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "无锡市——都在太湖以北，常州在东、无锡在西",
+          "镇江市——也在太湖之西，两个「州」字辈的城市容易混"
+        ],
+        "mentions": [
+          "常州",
+          "南京",
+          "无锡",
+          "泰州",
+          "镇江",
+          "宣城",
+          "安徽"
+        ],
+        "sources": [
+          {
+            "url": "https://www.changzhou.gov.cn/ns_class/zjcz_01_01",
+            "note": "常州市人民政府「城市概貌」",
+            "keywords": [
+              "始有常州之称",
+              "吴王寿梦第四子季札封邑延陵",
+              "春秋淹城旅游区",
+              "天宁禅寺",
+              "江南佛教四大禅林",
+              "茅山",
+              "天目湖"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320500",
@@ -3810,7 +4206,98 @@
       "centroid": [
         120.660424,
         31.381434
-      ]
+      ],
+      "content": {
+        "character": "2500 年城址未变的江南名城：九座园林列入世界遗产，太湖三面环抱",
+        "etymology": "因城西有姑苏山，隋文帝开皇九年（589）改吴州为苏州——这是苏州得名之由来",
+        "landmarks": [
+          "拙政园、留园等九座世界遗产园林",
+          "平江、山塘两大历史街区",
+          "虎丘、盘门与太湖山水"
+        ],
+        "anchors": [
+          {
+            "text": "东面就是上海，隔吴淞江相望",
+            "kind": "neighbor",
+            "neighbor": "310000",
+            "direction": "east"
+          },
+          {
+            "text": "西接无锡",
+            "kind": "neighbor",
+            "neighbor": "320200",
+            "direction": "west"
+          },
+          {
+            "text": "东北隔长江是南通",
+            "kind": "neighbor",
+            "neighbor": "320600",
+            "direction": "northeast"
+          },
+          {
+            "text": "南与浙江嘉兴接壤",
+            "kind": "neighbor",
+            "neighbor": "330400",
+            "direction": "south"
+          },
+          {
+            "text": "西南是浙江湖州",
+            "kind": "neighbor",
+            "neighbor": "330500",
+            "direction": "southwest"
+          },
+          {
+            "text": "古城至今未迁址，仍在春秋时的位置上",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "常州市——名字里都有「州」，一个在太湖西北、一个在东南",
+          "无锡市——同在太湖之滨，一个园林一个工商"
+        ],
+        "mentions": [
+          "苏州",
+          "姑苏",
+          "吴州",
+          "上海",
+          "无锡",
+          "南通",
+          "嘉兴",
+          "湖州",
+          "常州",
+          "浙江"
+        ],
+        "sources": [
+          {
+            "url": "https://dfzb.suzhou.gov.cn/dfzb/jzyg/201604/e790247b7ca14b2192d9383a6726793a.shtml",
+            "note": "苏州市地方志编纂委员会办公室「隋朝建置沿革」",
+            "keywords": [
+              "因城西有姑苏山，遂改吴州为苏州",
+              "这是苏州得名之由来"
+            ]
+          },
+          {
+            "url": "https://www.suzhou.gov.cn/szsrmzf/szsqsl2022/202605/decb04a44afe4f539675b21b7e2269a7.shtml",
+            "note": "苏州市人民政府「政区沿革」",
+            "keywords": [
+              "隋开皇9年（589年）始称苏州",
+              "吴王阖闾于公元前514年始建苏州城",
+              "秦代建置吴县，为会稽郡治所"
+            ]
+          },
+          {
+            "url": "https://www.suzhou.gov.cn/szsrmzf/szgl2018/szgl2018.shtml",
+            "note": "苏州市人民政府「苏州概览2018」",
+            "keywords": [
+              "苏州城始建于公元前514年",
+              "目前仍坐落在春秋时代的位置上",
+              "水陆并行、河街相邻"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320600",
@@ -3846,7 +4333,85 @@
       "centroid": [
         121.04888,
         32.181316
-      ]
+      ],
+      "content": {
+        "character": "长江入海口北翼的江海之城：南临长江、东濒黄海，江苏唯一同时拥有沿江沿海深水岸线的城市",
+        "etymology": "五代后周显德五年（958）置通州；清雍正年间南方通州与北方重名，遂在名前加「南」字，民国元年（1912）改称南通县",
+        "landmarks": [
+          "濠河风景区与狼山",
+          "南通博物苑与中国珠算博物馆",
+          "张謇文化旅游景区"
+        ],
+        "anchors": [
+          {
+            "text": "东南隔江就是上海",
+            "kind": "neighbor",
+            "neighbor": "310000",
+            "direction": "southeast"
+          },
+          {
+            "text": "西南是苏州，隔长江相望",
+            "kind": "neighbor",
+            "neighbor": "320500",
+            "direction": "southwest"
+          },
+          {
+            "text": "西邻泰州",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "west"
+          },
+          {
+            "text": "西北接盐城，濒黄海",
+            "kind": "neighbor",
+            "neighbor": "320900",
+            "direction": "northwest"
+          }
+        ],
+        "confusables": [
+          "南通市与通州区——市与区同名，都是「通」字辈",
+          "盐城市——都在江苏东部沿海，一个濒黄海，一个在长江口北翼"
+        ],
+        "mentions": [
+          "南通",
+          "通州",
+          "上海",
+          "苏州",
+          "泰州",
+          "盐城"
+        ],
+        "sources": [
+          {
+            "url": "https://www.nantong.gov.cn/ntsrmzf/lsyg2018/content/9cba95cf-96cf-4328-bcfe-56da197da911.html",
+            "note": "南通市人民政府「历史沿革」（市地方志办公室）",
+            "keywords": [
+              "五代周显德五年（958）置州，为通州",
+              "在南方的通州名字前面加上一个“南”字",
+              "1912年，南通州改称南通县"
+            ]
+          },
+          {
+            "url": "https://daj.nantong.gov.cn/ntsdaj/dfwh/content/5332835d-bf3b-4138-a537-bdb1b6de788d.html",
+            "note": "南通市档案馆「南通地名由来」",
+            "keywords": [
+              "静海都镇",
+              "通州的名称从此用了近千年",
+              "江苏的通州改为南通县"
+            ]
+          },
+          {
+            "url": "https://www.nantong.gov.cn/ntsrmzf/fjms2018/content/a63b4b34-da31-4522-8598-fae910934e77.html",
+            "note": "南通市人民政府「风景名胜」",
+            "keywords": [
+              "濠河风景名胜区",
+              "狼山国家森林公园",
+              "国家AAAAA级旅游景区"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320700",
@@ -3884,7 +4449,77 @@
       "centroid": [
         119.145105,
         34.534947
-      ]
+      ],
+      "content": {
+        "character": "新亚欧大陆桥的东方起点：云台山脉贯穿城区，连岛与花果山是两处 5A 景区",
+        "etymology": "古称海州，海州之名见《山海经》郭璞注；1933 年陇海铁路终端港建成，因面向连岛、背倚云台山而取名连云港，1961 年正式定名",
+        "landmarks": [
+          "连岛与花果山（两处 5A 景区）",
+          "海上云台山与孔望山",
+          "海州古城与老新浦风情街"
+        ],
+        "anchors": [
+          {
+            "text": "西邻徐州",
+            "kind": "neighbor",
+            "neighbor": "320300",
+            "direction": "west"
+          },
+          {
+            "text": "南接淮安",
+            "kind": "neighbor",
+            "neighbor": "320800",
+            "direction": "south"
+          },
+          {
+            "text": "东南是盐城，濒黄海",
+            "kind": "neighbor",
+            "neighbor": "320900",
+            "direction": "southeast"
+          },
+          {
+            "text": "北与山东日照相接",
+            "kind": "neighbor",
+            "neighbor": "371100",
+            "direction": "north"
+          },
+          {
+            "text": "西北是山东临沂，隔海相望",
+            "kind": "neighbor",
+            "neighbor": "371300",
+            "direction": "northwest"
+          }
+        ],
+        "confusables": [
+          "盐城市——同在苏北沿海，一个濒黄海、一个是长江入海口北翼",
+          "日照市——都在苏鲁交界的海边，一个隔海一个接壤"
+        ],
+        "mentions": [
+          "连云港",
+          "海州",
+          "徐州",
+          "淮安",
+          "盐城",
+          "日照",
+          "临沂",
+          "山东"
+        ],
+        "sources": [
+          {
+            "url": "https://www.lyg.gov.cn/zglygzfmhwz/whycbh/content/802b411c-56eb-4f40-b14e-7d4169811299.html",
+            "note": "连云港市人民政府「文脉探源（二）：连云港的“前世今生”」",
+            "keywords": [
+              "海州之名来自《山海经》郭璞注释",
+              "1961年9月，新海连市正式更名为连云港市",
+              "东魏武定七年（549）在龙苴始设海州",
+              "海州区素有“淮口巨镇”“淮左名邦”的美誉",
+              "连岛景区"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320800",
@@ -3921,7 +4556,86 @@
       "centroid": [
         118.970187,
         33.350112
-      ]
+      ],
+      "content": {
+        "character": "运河之都：明清时漕运与河防两署都驻节于此；周恩来故里，洪泽湖大堤是世界文化遗产",
+        "etymology": "南齐永明七年（489），割置淮安县，「淮安」之名始见；此后历代置郡置府，漕运与河防两署曾驻节于此",
+        "landmarks": [
+          "周恩来故里与吴承恩故居",
+          "清晏园与里运河文化长廊",
+          "洪泽湖大堤（世界文化遗产）",
+          "盱眙第一山与明祖陵"
+        ],
+        "anchors": [
+          {
+            "text": "北接连云港，东邻盐城",
+            "kind": "neighbor",
+            "neighbor": "320700",
+            "direction": "north"
+          },
+          {
+            "text": "东南是扬州",
+            "kind": "neighbor",
+            "neighbor": "321000",
+            "direction": "southeast"
+          },
+          {
+            "text": "西北是宿迁",
+            "kind": "neighbor",
+            "neighbor": "321300",
+            "direction": "northwest"
+          },
+          {
+            "text": "西南与安徽滁州接壤",
+            "kind": "neighbor",
+            "neighbor": "341100",
+            "direction": "southwest"
+          },
+          {
+            "text": "京杭大运河纵穿市境，是南船北马的水陆咽喉",
+            "kind": "shape"
+          }
+        ],
+        "confusables": [
+          "淮安市与淮安区——一个是市一个是区，别弄反",
+          "宿迁市——都在苏北，两城都靠大运河与淮河"
+        ],
+        "mentions": [
+          "淮安",
+          "淮安区",
+          "连云港",
+          "盐城",
+          "扬州",
+          "宿迁",
+          "滁州",
+          "安徽",
+          "盱眙"
+        ],
+        "sources": [
+          {
+            "url": "https://www.huaian.gov.cn/col/16724_256824/o/index.html",
+            "note": "淮安市人民政府「历史沿革」",
+            "keywords": [
+              "之名始见",
+              "南齐永明七年（489）",
+              "漕运总督、南河总督驻节淮安",
+              "国家历史文化名城"
+            ]
+          },
+          {
+            "url": "https://www.huaian.gov.cn/col/13001_622387/art/16277472/1629788966456CQpCJLFF.html",
+            "note": "淮安市人民政府「我市11个文旅产品入选“运河百景”标志性运河文旅产品」",
+            "keywords": [
+              "周恩来故里旅游景区",
+              "清晏园景区",
+              "里运河文化长廊清江浦景区",
+              "世界文化遗产洪泽湖大堤片区"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "320900",
@@ -3958,7 +4672,86 @@
       "centroid": [
         120.199905,
         33.512617
-      ]
+      ],
+      "content": {
+        "character": "因盐而生的城：东晋时因「环城皆盐场」改名盐城，两千年海盐产量冠绝全国；黄海湿地与麋鹿",
+        "etymology": "汉武帝元狩四年（前119）自射阳县析出沿海新县，遍地盐场、处处盐河，故以「盐」名县；东晋义熙七年（411）因「环城皆盐场」改称盐城",
+        "landmarks": [
+          "中华麋鹿园与黄海国家森林公园",
+          "盐镇水街与中国海盐博物馆",
+          "新四军纪念馆",
+          "大纵湖与条子泥湿地"
+        ],
+        "anchors": [
+          {
+            "text": "东南是南通，隔黄海相望",
+            "kind": "neighbor",
+            "neighbor": "320600",
+            "direction": "southeast"
+          },
+          {
+            "text": "西邻淮安",
+            "kind": "neighbor",
+            "neighbor": "320800",
+            "direction": "west"
+          },
+          {
+            "text": "西南是扬州",
+            "kind": "neighbor",
+            "neighbor": "321000",
+            "direction": "southwest"
+          },
+          {
+            "text": "南邻泰州",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "south"
+          },
+          {
+            "text": "西北是连云港",
+            "kind": "neighbor",
+            "neighbor": "320700",
+            "direction": "northwest"
+          }
+        ],
+        "confusables": [
+          "盐城市与盐都区——市与区同名的「盐」字辈",
+          "连云港市——都在苏北沿海，一个濒黄海、一个在长江口北翼"
+        ],
+        "mentions": [
+          "盐城",
+          "射阳",
+          "南通",
+          "淮安",
+          "扬州",
+          "泰州",
+          "连云港",
+          "盐都"
+        ],
+        "sources": [
+          {
+            "url": "https://www.yancheng.gov.cn/col/col45053/index.html",
+            "note": "盐城市人民政府「历史人文」",
+            "keywords": [
+              "故称盐渎县",
+              "盐渎因“环城皆盐场”而更名为盐城",
+              "盐城因“盐”置县，因“盐”兴城"
+            ]
+          },
+          {
+            "url": "https://www.yancheng.gov.cn/art/2024/4/11/art_34154_4176120.html",
+            "note": "盐城市人民政府「盐城，真NICE!」",
+            "keywords": [
+              "中华麋鹿园",
+              "黄海森林公园",
+              "盐镇水街",
+              "环城皆盐场"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "321000",
@@ -3996,7 +4789,88 @@
       "centroid": [
         119.479711,
         32.735359
-      ]
+      ],
+      "content": {
+        "character": "中国运河第一城：隋唐时与都城开封并称南北都会，吴王夫差开邗沟、筑邗城",
+        "etymology": "《尚书·禹贡》有「淮海惟扬州」，因「州界多水，水扬波」而名；隋文帝开皇九年（589）改吴州为扬州",
+        "landmarks": [
+          "瘦西湖、大明寺与个园",
+          "何园与东关街历史街区",
+          "大运河扬州段（世界遗产）"
+        ],
+        "anchors": [
+          {
+            "text": "东南邻泰州，东面是长江",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "east"
+          },
+          {
+            "text": "西北是淮安与盐城，隔江相望",
+            "kind": "neighbor",
+            "neighbor": "320800",
+            "direction": "northwest"
+          },
+          {
+            "text": "西南是南京",
+            "kind": "neighbor",
+            "neighbor": "320100",
+            "direction": "southwest"
+          },
+          {
+            "text": "正南是镇江",
+            "kind": "neighbor",
+            "neighbor": "321100",
+            "direction": "south"
+          },
+          {
+            "text": "正西是安徽滁州",
+            "kind": "neighbor",
+            "neighbor": "341100",
+            "direction": "west"
+          }
+        ],
+        "confusables": [
+          "扬州市与扬中市——一个在江北、一个在长江中的江心洲上",
+          "镇江市——也在长江北岸、在扬州正南，两市相邻"
+        ],
+        "mentions": [
+          "扬州",
+          "吴州",
+          "开封",
+          "泰州",
+          "淮安",
+          "盐城",
+          "南京",
+          "镇江",
+          "滁州",
+          "安徽",
+          "扬中"
+        ],
+        "sources": [
+          {
+            "url": "https://www.yangzhou.gov.cn/mlyz/yzgk/lsyg/art/2025/art_cfcbb69f64454bec832d0157b1ee8f2d.html",
+            "note": "扬州市人民政府「历史沿革」",
+            "keywords": [
+              "改吴州为扬州",
+              "开邗沟",
+              "2500余年有文字可考的历史"
+            ]
+          },
+          {
+            "url": "https://mzj.yangzhou.gov.cn/xwzx/xabb/art/2023/art_e947a0a9be8b4e0fb9cc2b265b92313f.html",
+            "note": "扬州市民政局「扬州地名文化遗产览胜」",
+            "keywords": [
+              "淮海惟扬州",
+              "水扬波",
+              "中国运河第一城",
+              "吴王夫差"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "321100",
@@ -4032,7 +4906,77 @@
       "centroid": [
         119.458047,
         32.013633
-      ]
+      ],
+      "content": {
+        "character": "长江与京杭大运河的黄金十字水道：城在江山之间，三面环山一面临江",
+        "etymology": "秦置丹徒县，三国称京口，隋改润州；北宋政和三年（1113）建镇江府，始称镇江，历经宋元明清",
+        "landmarks": [
+          "金山、焦山、北固山三山",
+          "西津渡古街与金山御码头",
+          "芙蓉楼片区与北固湾"
+        ],
+        "anchors": [
+          {
+            "text": "西邻南京",
+            "kind": "neighbor",
+            "neighbor": "320100",
+            "direction": "west"
+          },
+          {
+            "text": "东南是常州，隔太湖相望",
+            "kind": "neighbor",
+            "neighbor": "320400",
+            "direction": "southeast"
+          },
+          {
+            "text": "正北是扬州，隔江相望",
+            "kind": "neighbor",
+            "neighbor": "321000",
+            "direction": "north"
+          },
+          {
+            "text": "东北是泰州",
+            "kind": "neighbor",
+            "neighbor": "321200",
+            "direction": "northeast"
+          }
+        ],
+        "confusables": [
+          "镇江市与扬州市——都在长江北岸，名字都以「江」结尾",
+          "常州市——也在太湖之西，与镇江同为「州」字辈"
+        ],
+        "mentions": [
+          "镇江",
+          "丹徒",
+          "京口",
+          "润州",
+          "南京",
+          "常州",
+          "扬州",
+          "泰州"
+        ],
+        "sources": [
+          {
+            "url": "https://www.zhenjiang.gov.cn/zhenjiang/qhrk/tt.shtml",
+            "note": "镇江市人民政府「区划人口」",
+            "keywords": [
+              "北宋政和三年（1113年）建镇江府，始称镇江",
+              "历经宋、元、明、清"
+            ]
+          },
+          {
+            "url": "https://www.zhenjiang.gov.cn/zhenjiang/sdbd/202610/9cecb73723d94728b894605561ca160a.shtml",
+            "note": "镇江市人民政府「读诗、泛舟、登楼，游出镇江新体验」",
+            "keywords": [
+              "三山一渡",
+              "金山、焦山、北固山、西津渡",
+              "金山御码头"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "321200",
@@ -4071,7 +5015,88 @@
       "centroid": [
         120.061065,
         32.56924
-      ]
+      ],
+      "content": {
+        "character": "水陆要津、咽喉据郡：江淮之间的南北孔道，凤城河穿城，靖江孤山是全市唯一山丘",
+        "etymology": "西汉元狩六年（前117）已有海陵县；至五代十国的南唐升元元年（937）设置泰州，泰州之名从此开始",
+        "landmarks": [
+          "凤城河、望海楼与光孝寺",
+          "梅兰芳纪念馆与人民海军诞生地纪念馆",
+          "溱湖湿地与兴化千垛菜花",
+          "泰州古城与学政试院"
+        ],
+        "anchors": [
+          {
+            "text": "东邻南通，南濒长江",
+            "kind": "neighbor",
+            "neighbor": "320600",
+            "direction": "east"
+          },
+          {
+            "text": "北接盐城",
+            "kind": "neighbor",
+            "neighbor": "320900",
+            "direction": "north"
+          },
+          {
+            "text": "西邻扬州",
+            "kind": "neighbor",
+            "neighbor": "321000",
+            "direction": "west"
+          },
+          {
+            "text": "西南是常州与镇江",
+            "kind": "neighbor",
+            "neighbor": "320400",
+            "direction": "southwest"
+          },
+          {
+            "text": "东南隔江是苏州",
+            "kind": "neighbor",
+            "neighbor": "320500",
+            "direction": "southeast"
+          }
+        ],
+        "confusables": [
+          "泰州市与泰兴市——名字都带「泰」，一个市一个县级市",
+          "盐城市——都在苏中，一个在江边一个在里下河"
+        ],
+        "mentions": [
+          "泰州",
+          "海陵",
+          "靖江",
+          "兴化",
+          "南通",
+          "盐城",
+          "扬州",
+          "常州",
+          "镇江",
+          "苏州",
+          "泰兴"
+        ],
+        "sources": [
+          {
+            "url": "https://wap.taizhou.gov.cn/qjtz/tzgl/tzgk/art/2023/art_95dfe07aef124acebbbf3653a99fcabd.html",
+            "note": "泰州市政府门户网站「泰州概况」",
+            "keywords": [
+              "水陆要津，咽喉据郡",
+              "全市最高峰为靖江孤山"
+            ]
+          },
+          {
+            "url": "https://tzrd.taizhou.gov.cn/ljztgefj/lzjt/art/2025/art_b17a7693a68940739402b0c302d36f53.html",
+            "note": "泰州市人大「提升人文三水 推动文化强市」",
+            "keywords": [
+              "南唐升元元年（937年）设置泰州，泰州之名从此开始",
+              "州建南唐，文昌北宋",
+              "凤城河",
+              "望海楼"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "321300",
@@ -4109,7 +5134,94 @@
       "centroid": [
         118.525758,
         33.782874
-      ]
+      ],
+      "content": {
+        "character": "两湖两河之间长出的城：全国唯一同时坐拥洪泽湖、骆马湖、大运河与古黄河的地级市",
+        "etymology": "东晋义熙元年（405）改置宿豫县；唐代宗宝应元年（762）为避代宗李豫讳，改称宿迁至今",
+        "landmarks": [
+          "洪泽湖湿地景区与骆马湖",
+          "皂河乾隆行宫与三台山",
+          "项王故里与洋河酒文化旅游区"
+        ],
+        "anchors": [
+          {
+            "text": "西北是徐州",
+            "kind": "neighbor",
+            "neighbor": "320300",
+            "direction": "northwest"
+          },
+          {
+            "text": "东北接连云港",
+            "kind": "neighbor",
+            "neighbor": "320700",
+            "direction": "northeast"
+          },
+          {
+            "text": "东南是淮安",
+            "kind": "neighbor",
+            "neighbor": "320800",
+            "direction": "southeast"
+          },
+          {
+            "text": "西南是安徽的滁州与蚌埠",
+            "kind": "neighbor",
+            "neighbor": "341100",
+            "direction": "southwest"
+          },
+          {
+            "text": "正西是宿州",
+            "kind": "neighbor",
+            "neighbor": "341300",
+            "direction": "west"
+          }
+        ],
+        "confusables": [
+          "宿迁市与宿豫区——一个市一个区，名字只差一字",
+          "淮安市——都在苏北，两城都靠大运河"
+        ],
+        "mentions": [
+          "宿迁",
+          "宿豫",
+          "徐州",
+          "连云港",
+          "淮安",
+          "滁州",
+          "蚌埠",
+          "宿州",
+          "安徽",
+          "洪泽"
+        ],
+        "sources": [
+          {
+            "url": "https://suqian.gov.cn/cnsq/jbqk/wztt.shtml",
+            "note": "宿迁市人民政府「基本情况」",
+            "keywords": [
+              "全国唯一具有“两湖两河”地理标识的地级市",
+              "怀抱洪泽湖、骆马湖，坐拥大运河、古黄河",
+              "项王故里、中国酒都、电商名城、大湖水乡"
+            ]
+          },
+          {
+            "url": "https://www.suqian.gov.cn/cnsq/lyjd/wztt.shtml",
+            "note": "宿迁市人民政府「旅游景点」",
+            "keywords": [
+              "两湖一河一山",
+              "洪泽湖湿地景区是国家5A级景区",
+              "皂河龙运城",
+              "三台山国家森林公园"
+            ]
+          },
+          {
+            "url": "https://wgl.suqian.gov.cn/swhgd/mswh/201812/65744accb89146e59283b6d3098dd154.shtml",
+            "note": "宿迁市文化广电和旅游局「宿迁概况」",
+            "keywords": [
+              "唐代宗宝应元年，为避代宗李豫讳，改称宿迁至今"
+            ]
+          }
+        ],
+        "verifiedAt": "2026-11-25",
+        "status": "verified"
+      }
     },
     {
       "id": "330100",
