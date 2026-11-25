@@ -78,6 +78,7 @@ describe('study settings normalization', () => {
     level: 'province',
     mode: 'map-city',
     selectedProvinceId: '330000',
+    selectedCityId: null,
   }
 
   it('returns no change when the requested settings already match', () => {
@@ -93,6 +94,17 @@ describe('study settings normalization', () => {
       level: 'province',
       mode: 'map-city',
       selectedProvinceId: '320000',
+      selectedCityId: null,
     })
+  })
+
+  it('keeps the selected city when switching to county level', () => {
+    const countySettings: ProgressSettings = {
+      level: 'county',
+      selectedProvinceId: '330000',
+      selectedCityId: '330100',
+      mode: 'map-city',
+    }
+    expect(resolveStudySettings(countySettings, 'county', 'map-city', '330000', '330100')).toBeNull()
   })
 })

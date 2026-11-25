@@ -12,7 +12,7 @@ import {
 
 function initialProgress() {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     appVersion: '1.2.0',
     datasetVersion: '2026-08-08.1',
     contentRevision: 'plates-2026-08-08.1',
@@ -24,6 +24,7 @@ function initialProgress() {
     settings: {
       level: 'province',
       selectedProvinceId: '330000',
+      selectedCityId: null,
       mode: 'map-city',
     },
   }

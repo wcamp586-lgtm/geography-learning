@@ -80,7 +80,7 @@ function progressWithDueResults(results: boolean[], now: Date): AppProgress {
   )
 }
 
-describe('spaced repetition progress schema v2', () => {
+describe('spaced repetition progress schema v3', () => {
   beforeEach(() => {
     window.localStorage.clear()
   })
@@ -270,7 +270,7 @@ describe('spaced repetition progress schema v2', () => {
     expect(loaded.source).toBe('legacy')
     expect(loaded.notice).toContain('旧版进度已迁移')
     expect(loaded.progress).toMatchObject({
-      schemaVersion: 2,
+      schemaVersion: 3,
       appVersion: APP_VERSION,
       datasetVersion: DATASET_VERSION,
       contentRevision: CONTENT_REVISION,

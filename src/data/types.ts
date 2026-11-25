@@ -49,6 +49,19 @@ export interface SpecialRegion {
   kind: '省级单元' | '省直管县级单元'
 }
 
+export interface CountyRecord {
+  id: string
+  name: string
+  provinceId: string
+  province: string
+  prefectureId: string
+  prefecture: string
+  type: string
+  /** 岛屿与飞地型政区没有陆上邻居，属地理事实。 */
+  isolated: boolean
+  neighbors: string[]
+}
+
 export interface RegionData {
   schemaVersion: number
   datasetVersion: string
@@ -60,7 +73,7 @@ export interface RegionData {
   regions: Region[]
   specialRegions: SpecialRegion[]
   /** 县级条目。阶段 1 采集后填充。 */
-  counties?: StudyItem[]
+  counties?: CountyRecord[]
 }
 
 export type StudyLevel = 'province' | 'prefecture' | 'county'
@@ -89,6 +102,9 @@ export interface StudyItem {
   level: StudyLevel
   provinceId: string
   province: string
+  /** 上级地级单位。县级单元用它确定归属与地图范围。 */
+  prefectureId?: string
+  prefecture?: string
   primaryPlate?: string
   supplementaryPlates?: string[]
   note?: string
@@ -165,11 +181,13 @@ export interface DailyProgress {
 export interface ProgressSettings {
   level: StudyLevel
   selectedProvinceId: string
+  /** 县级训练时聚焦的地级市，决定地图渲染哪一组县界。 */
+  selectedCityId: string | null
   mode: PracticeMode
 }
 
 export interface AppProgress {
-  schemaVersion: 2
+  schemaVersion: 3
   appVersion: string
   datasetVersion: string
   contentRevision: string

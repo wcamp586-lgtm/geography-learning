@@ -1,5 +1,6 @@
 import data from '../src/data/regions.generated.json' with { type: 'json' }
 import atlas from '../node_modules/cn-atlas/cn-atlas.json' with { type: 'json' }
+import { checkCountyTopology } from './check-county-topology.mjs'
 
 const regionIds = new Set(data.regions.map((region) => region.id))
 const missingPlate = data.regions.filter((region) => !region.primaryPlate)
@@ -126,6 +127,40 @@ if (!sansha || sansha.confidence !== 'reference' || sansha.plateTrainingEligible
   throw new Error('Sansha must remain reference-only for plate training')
 }
 
+/**
+ * 人工核对过的邻接样本。
+ *
+ * 邻接关系由共享边段自动算出，看不出错误；这些样本是拿地图比过的，
+ * 一旦算法回退或数据源出错，这里会立刻失败。
+ */
+const knownAdjacencies = [
+  // 郑州市区：中原区夹在二七与金水之间，惠济在其北。
+  ['中原区', '二七区'],
+  ['中原区', '金水区'],
+  ['金水区', '惠济区'],
+  ['二七区', '管城回族区'],
+  // 跨地级边界：荥阳属郑州，中牟属郑州，登封属郑州。
+  ['荥阳市', '中原区'],
+  ['巩义市', '登封市'],
+  ['新郑市', '中牟县'],
+  // 河南省内几个地级市接壤。
+  ['开封市', '郑州市'],
+  ['洛阳市', '郑州市'],
+  ['平顶山市', '郑州市'],
+  ['新乡市', '郑州市'],
+  ['焦作市', '郑州市'],
+  ['许昌市', '郑州市'],
+  // 浙江省内。
+  ['杭州市', '绍兴市'],
+  ['宁波市', '绍兴市'],
+  ['嘉兴市', '杭州市'],
+]
+
+const countyCheck = checkCountyTopology(data, { knownAdjacencies })
+if (countyCheck.problems.length) {
+  throw new Error(`County topology problems:\n- ${countyCheck.problems.join('\n- ')}`)
+}
+
 console.log(
   JSON.stringify({
     ok: true,
@@ -134,5 +169,8 @@ console.log(
     specialRegions: data.specialRegions.length,
     mapIds: mapIds.size,
     legalPlateCodes: data.regions.length + data.regions.reduce((sum, region) => sum + region.supplementaryPlates.length, 0),
+    counties: countyCheck.skipped ? 0 : countyCheck.stats.counties,
+    countyIsolated: countyCheck.skipped ? 0 : countyCheck.stats.isolated,
+    countyAverageNeighbors: countyCheck.skipped ? 0 : countyCheck.stats.averageNeighbors,
   }),
 )

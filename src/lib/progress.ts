@@ -4,6 +4,7 @@ import type {
   AppProgress,
   CardProgress,
   PracticeMode,
+  ProgressSettings,
   SessionPlan,
   SessionTask,
   StudyItem,
@@ -57,6 +58,19 @@ interface LegacyAppProgress extends Omit<AppProgress, 'schemaVersion' | 'appVers
   schemaVersion: 1
   cards: Record<string, Omit<CardProgress, 'lastAnswerCorrect'>>
   history: LegacyAnswerHistory[]
+}
+
+/**
+ * v2 进度：尚无县级训练，学习范围里没有 selectedCityId。
+ * 迁移时补上空值即可，学习记录一条不少。
+ */
+interface V2ProgressSettings extends Omit<ProgressSettings, 'selectedCityId'> {
+  selectedCityId?: string | null
+}
+
+interface V2AppProgress extends Omit<AppProgress, 'schemaVersion' | 'settings'> {
+  schemaVersion: 2
+  settings: V2ProgressSettings
 }
 
 export interface ProgressLoadResult {
@@ -138,7 +152,7 @@ function parseCardKey(key: string): [StudyLevel, PracticeMode, string] | null {
 
 export function createInitialProgress(): AppProgress {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     appVersion: APP_VERSION,
     datasetVersion: DATASET_VERSION,
     contentRevision: CONTENT_REVISION,
@@ -150,6 +164,7 @@ export function createInitialProgress(): AppProgress {
     settings: {
       level: 'province',
       selectedProvinceId: '330000',
+      selectedCityId: null,
       mode: 'map-city',
     },
   }
@@ -182,7 +197,7 @@ function isAnswerHistory(value: unknown): value is AnswerHistory {
 }
 
 export function isAppProgress(value: unknown): value is AppProgress {
-  if (!isRecord(value) || value.schemaVersion !== 2) return false
+  if (!isRecord(value) || value.schemaVersion !== 3) return false
   if (
     typeof value.appVersion !== 'string' ||
     typeof value.datasetVersion !== 'string' ||
@@ -229,6 +244,31 @@ function looksLikeLegacyProgress(value: unknown): value is LegacyAppProgress {
   return value.settings.level === 'province' || value.settings.level === 'prefecture'
 }
 
+function looksLikeV2Progress(value: unknown): value is V2AppProgress {
+  if (!isRecord(value) || value.schemaVersion !== 2) return false
+  if (!isRecord(value.settings) || !isRecord(value.cards) || !Array.isArray(value.history)) return false
+  return value.settings.level === 'province' || value.settings.level === 'prefecture' || value.settings.level === 'county'
+}
+
+/**
+ * v2 → v3 迁移。
+ *
+ * 只补上新增的 selectedCityId 字段，其余原样保留。
+ * 学习记录是用户积累的痕迹，不能因为结构升级就丢弃。
+ */
+function migrateV2Progress(v2: V2AppProgress): AppProgress {
+  return {
+    ...v2,
+    schemaVersion: 3,
+    settings: {
+      level: v2.settings.level,
+      selectedProvinceId: v2.settings.selectedProvinceId,
+      selectedCityId: v2.settings.selectedCityId ?? null,
+      mode: v2.settings.mode,
+    },
+  }
+}
+
 function resetRevisedPlateKnowledge(cards: AppProgress['cards']): AppProgress['cards'] {
   return Object.fromEntries(Object.entries(cards).map(([key, card]) => {
     const parsed = parseCardKey(key)
@@ -270,7 +310,7 @@ function migrateLegacyProgress(legacy: LegacyAppProgress): AppProgress {
   }))
 
   const candidate: AppProgress = {
-    schemaVersion: 2,
+    schemaVersion: 3,
     appVersion: APP_VERSION,
     datasetVersion: DATASET_VERSION,
     contentRevision: CONTENT_REVISION,
@@ -313,12 +353,19 @@ function refreshProgressMetadata(progress: AppProgress): AppProgress {
  * 选项变了就丢掉。
  */
 function normalizeProgressSettings(progress: AppProgress): AppProgress {
-  const settings = normalizeStudySettings(progress.settings)
-  if (settings === progress.settings) return progress
-  return { ...progress, settings }
+  const settings = progress.settings
+  if (!isRecord(settings)) return progress
+  const normalized = normalizeStudySettings({
+    level: settings.level as StudyLevel,
+    selectedProvinceId: typeof settings.selectedProvinceId === 'string' ? settings.selectedProvinceId : '',
+    selectedCityId: typeof settings.selectedCityId === 'string' ? settings.selectedCityId : null,
+    mode: settings.mode as PracticeMode,
+  })
+  if (normalized === settings) return progress
+  return { ...progress, settings: normalized }
 }
 
-export function parseProgressText(text: string): AppProgress {
+export function parseProgressText(text: string, options: { strict?: boolean } = {}): AppProgress {
   if (new Blob([text]).size > MAX_IMPORT_BYTES) throw new Error('进度文件超过2 MB，已拒绝导入。')
   let parsed: unknown
   try {
@@ -327,8 +374,26 @@ export function parseProgressText(text: string): AppProgress {
     throw new Error('进度文件不是有效的JSON。')
   }
   if (looksLikeLegacyProgress(parsed)) return migrateLegacyProgress(parsed)
-  if (!isAppProgress(parsed)) throw new Error('进度文件结构或数据不变量不合法。')
-  const refreshed = normalizeProgressSettings(refreshProgressMetadata(parsed))
+  if (looksLikeV2Progress(parsed)) {
+    const migrated = migrateV2Progress(parsed)
+    if (isAppProgress(migrated)) return migrated
+  }
+  if (!isRecord(parsed)) throw new Error('进度文件结构或数据不变量不合法。')
+
+  // 严格模式用于导入：外部文件必须完全合法。
+  // 静默修正会让用户以为导入的是 A、实际变成 B，比直接拒绝更糟。
+  if (options.strict) {
+    if (!isAppProgress(parsed)) throw new Error('进度文件结构或数据不变量不合法。')
+    const refreshed = refreshProgressMetadata(parsed)
+    if (!isAppProgress(refreshed)) throw new Error('进度文件升级失败。')
+    return refreshed
+  }
+
+  // 非严格模式用于读取本机自己写出的进度：
+  // 范围失效时先收敛再校验，不因为一个下拉框的旧值作废整份学习记录。
+  const converged = normalizeProgressSettings(parsed as unknown as AppProgress)
+  if (!isAppProgress(converged)) throw new Error('进度文件结构或数据不变量不合法。')
+  const refreshed = refreshProgressMetadata(converged)
   if (!isAppProgress(refreshed)) throw new Error('进度文件升级失败。')
   return refreshed
 }
@@ -638,7 +703,8 @@ export function exportProgress(progress: AppProgress): void {
 
 export async function importProgress(file: File): Promise<AppProgress> {
   if (file.size > MAX_IMPORT_BYTES) throw new Error('进度文件超过2 MB，已拒绝导入。')
-  return parseProgressText(await file.text())
+  // 导入的文件必须严格合法，不做静默修正。
+  return parseProgressText(await file.text(), { strict: true })
 }
 
 function totalAttempts(progress: AppProgress): number {

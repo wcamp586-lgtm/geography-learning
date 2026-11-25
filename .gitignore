@@ -6,5 +6,6 @@ dist/
 /RELEASE-SHA256.json
 /个人数据/
 /work/
+/raw/
 .env
 .env.*

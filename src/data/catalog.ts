@@ -1,5 +1,5 @@
 import generated from './regions.generated.json'
-import type { Province, Region, RegionData, StudyItem, StudyLevel } from './types'
+import type { CountyRecord, Province, Region, RegionData, StudyItem, StudyLevel } from './types'
 
 export const regionData = generated as RegionData
 export const provinces = regionData.provinces
@@ -42,14 +42,23 @@ export const prefectureProvinceIds = Array.from(
 /**
  * 县级条目。
  *
- * 阶段 1 采集县级几何时填充；此前数据集里没有县级字段，
+ * 阶段 1 采集县级几何后填充；此前数据集里没有县级字段，
  * 因此保持为空数组，界面不会因为空数据报错。
  */
-export const countyItems: StudyItem[] = Array.isArray(
-  (regionData as unknown as { counties?: StudyItem[] }).counties,
-)
-  ? (regionData as unknown as { counties: StudyItem[] }).counties
+const countyRecords = Array.isArray((regionData as unknown as { counties?: CountyRecord[] }).counties)
+  ? (regionData as unknown as { counties: CountyRecord[] }).counties
   : []
+
+export const countyItems: StudyItem[] = countyRecords.map((county) => ({
+  id: county.id,
+  name: county.name,
+  level: 'county',
+  provinceId: county.provinceId,
+  province: county.province,
+  prefectureId: county.prefectureId,
+  prefecture: county.prefecture,
+  neighbors: county.neighbors,
+}))
 
 export function itemsForProvince(provinceId: string): StudyItem[] {
   return prefectureItems.filter((item) => item.provinceId === provinceId)

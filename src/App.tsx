@@ -48,11 +48,28 @@ interface ActiveSession extends SessionPlan {
 
 const PLATE_MODES = new Set<PracticeMode>(['city-plate', 'plate-city', 'triple'])
 
-function eligibleItems(level: StudyLevel, provinceId: string, mode: PracticeMode): StudyItem[] {
+/**
+ * 当前范围内可训练的单元。
+ *
+ * 省级是全国 34 个；地级是所选省下的地级单位；
+ * 县级聚焦到所选市，未选市时退回整省。
+ */
+function eligibleItems(
+  level: StudyLevel,
+  provinceId: string,
+  cityId: string | null,
+  mode: PracticeMode,
+): StudyItem[] {
   const items = itemsForLevel(level)
-  const scoped = level === 'province'
-    ? items
-    : items.filter((item) => item.provinceId === provinceId)
+  let scoped = items
+  if (level !== 'province') {
+    scoped = items.filter((item) => item.provinceId === provinceId)
+  }
+  if (level === 'county' && cityId) {
+    const inCity = scoped.filter((item) => item.prefectureId === cityId)
+    // 选中的市若没有县级数据（不设区的地级市），退回整省。
+    if (inCity.length) scoped = inCity
+  }
   // 车牌题只对有车牌且未被排除的单元开放。
   return PLATE_MODES.has(mode)
     ? scoped.filter((item) => item.plateTrainingEligible !== false && !!item.primaryPlate)
@@ -64,6 +81,7 @@ function createSession(
   level: StudyLevel,
   mode: PracticeMode,
   provinceId: string,
+  cityId: string | null,
   focusedItemId?: string,
 ): ActiveSession {
   if (focusedItemId) {
@@ -80,7 +98,7 @@ function createSession(
   }
   const plan = buildSessionPlan(
     progress,
-    eligibleItems(level, provinceId, mode),
+    eligibleItems(level, provinceId, cityId, mode),
     level,
     mode,
   )
@@ -112,6 +130,7 @@ export function App() {
       progress.settings.level,
       progress.settings.mode,
       progress.settings.selectedProvinceId,
+      progress.settings.selectedCityId,
     ),
   )
   const [tripleStep, setTripleStep] = useState(0)
@@ -125,12 +144,12 @@ export function App() {
   const taskClockRef = useRef<TaskClock>(makeClock())
   const sessionHydratedRef = useRef(false)
 
-  const { level, mode, selectedProvinceId } = progress.settings
+  const { level, mode, selectedProvinceId, selectedCityId } = progress.settings
   const currentTask = session.tasks[session.index]
   const currentItem = currentTask ? getItem(currentTask.level, currentTask.itemId) : undefined
   const allQuestionItems = useMemo(
-    () => eligibleItems(level, selectedProvinceId, mode),
-    [level, mode, selectedProvinceId],
+    () => eligibleItems(level, selectedProvinceId, selectedCityId, mode),
+    [level, mode, selectedProvinceId, selectedCityId],
   )
   const questionVariation = currentTask
     ? progress.cards[cardKey(currentTask.level, currentTask.mode, currentTask.itemId)]?.attempts ?? 0
@@ -195,6 +214,7 @@ export function App() {
         progress.settings.level,
         progress.settings.mode,
         progress.settings.selectedProvinceId,
+        progress.settings.selectedCityId,
       ),
     )
     setSelectedValue(null)
@@ -230,12 +250,14 @@ export function App() {
     nextLevel: StudyLevel,
     nextMode: PracticeMode,
     nextProvinceId: string,
+    nextCityId: string | null = selectedCityId,
   ) => {
     const nextSettings = resolveStudySettings(
       progress.settings,
       nextLevel,
       nextMode,
       nextProvinceId,
+      nextCityId,
     )
     if (!nextSettings) return
 
@@ -251,6 +273,7 @@ export function App() {
         modeLabel: MODE_LABELS[nextSettings.mode],
         provinceId: nextSettings.selectedProvinceId,
         provinceName: provincesById.get(nextSettings.selectedProvinceId)?.name ?? '全国',
+        cityId: nextSettings.selectedCityId ?? '',
       },
     })
     setSession(
@@ -259,6 +282,7 @@ export function App() {
         nextSettings.level,
         nextSettings.mode,
         nextSettings.selectedProvinceId,
+        nextSettings.selectedCityId,
       ),
     )
     resetQuestionState()
@@ -328,7 +352,7 @@ export function App() {
   }
 
   const restartSession = () => {
-    setSession(createSession(progress, level, mode, selectedProvinceId))
+    setSession(createSession(progress, level, mode, selectedProvinceId, selectedCityId))
     resetQuestionState()
   }
 
@@ -345,6 +369,7 @@ export function App() {
         level: nextLevel,
         mode: nextMode,
         selectedProvinceId: item.provinceId,
+        selectedCityId: item.prefectureId ?? null,
       },
     }
     setProgress(nextProgress, {
@@ -356,7 +381,7 @@ export function App() {
         modeLabel: MODE_LABELS[nextMode],
       },
     })
-    setSession(createSession(nextProgress, nextLevel, nextMode, item.provinceId, itemId))
+    setSession(createSession(nextProgress, nextLevel, nextMode, item.provinceId, item.prefectureId ?? null, itemId))
     resetQuestionState()
     setView('today')
   }
@@ -396,6 +421,7 @@ export function App() {
         imported.settings.level,
         imported.settings.mode,
         imported.settings.selectedProvinceId,
+        imported.settings.selectedCityId,
       ),
     )
     setPendingImport(null)
@@ -405,7 +431,7 @@ export function App() {
   const handleRestoreBackup = async () => {
     const restored = await restoreBackup()
     if (!restored) return
-    setSession(createSession(restored, restored.settings.level, restored.settings.mode, restored.settings.selectedProvinceId))
+    setSession(createSession(restored, restored.settings.level, restored.settings.mode, restored.settings.selectedProvinceId, restored.settings.selectedCityId))
     resetQuestionState()
   }
 
@@ -413,7 +439,7 @@ export function App() {
     if (!window.confirm('恢复这个历史版本？当前版本不会删除，也会保留在操作记录中。')) return
     const restored = await restoreBackupById(backupId)
     if (!restored) return
-    setSession(createSession(restored, restored.settings.level, restored.settings.mode, restored.settings.selectedProvinceId))
+    setSession(createSession(restored, restored.settings.level, restored.settings.mode, restored.settings.selectedProvinceId, restored.settings.selectedCityId))
     resetQuestionState()
   }
 
@@ -421,7 +447,7 @@ export function App() {
     if (!window.confirm('确认放弃当前无法读取的主进度并建立空白进度？建议先导出异常原件。')) return
     const fresh = await startFreshAfterFailure()
     if (!fresh) return
-    setSession(createSession(fresh, fresh.settings.level, fresh.settings.mode, fresh.settings.selectedProvinceId))
+    setSession(createSession(fresh, fresh.settings.level, fresh.settings.mode, fresh.settings.selectedProvinceId, fresh.settings.selectedCityId))
     resetQuestionState()
   }
 
@@ -462,9 +488,11 @@ export function App() {
           level={level}
           mode={mode}
           selectedProvinceId={selectedProvinceId}
+          selectedCityId={selectedCityId}
           onLevelChange={handleLevelChange}
-          onModeChange={(nextMode) => applyStudySettings(level, nextMode, selectedProvinceId)}
-          onProvinceChange={(provinceId) => applyStudySettings(level, mode, provinceId)}
+          onModeChange={(nextMode) => applyStudySettings(level, nextMode, selectedProvinceId, selectedCityId)}
+          onProvinceChange={(provinceId) => applyStudySettings(level, mode, provinceId, null)}
+          onCityChange={(cityId) => applyStudySettings(level, mode, selectedProvinceId, cityId)}
         />
       </section>
 
@@ -479,6 +507,7 @@ export function App() {
         <AtlasMap
           level={level}
           selectedProvinceId={selectedProvinceId}
+          selectedCityId={selectedCityId}
           targetId={question.targetId}
           selectedValue={selectedValue}
           revealTarget={question.revealTarget}
@@ -528,9 +557,11 @@ export function App() {
         level={level}
         mode={mode}
         selectedProvinceId={selectedProvinceId}
+        selectedCityId={selectedCityId}
         onLevelChange={handleLevelChange}
-        onModeChange={(nextMode) => applyStudySettings(level, nextMode, selectedProvinceId)}
-        onProvinceChange={(provinceId) => applyStudySettings(level, mode, provinceId)}
+        onModeChange={(nextMode) => applyStudySettings(level, nextMode, selectedProvinceId, selectedCityId)}
+        onProvinceChange={(provinceId) => applyStudySettings(level, mode, provinceId, null)}
+        onCityChange={(cityId) => applyStudySettings(level, mode, selectedProvinceId, cityId)}
       />
       <button type="button" onClick={restartSession}>重新检查今日计划</button>
     </main>

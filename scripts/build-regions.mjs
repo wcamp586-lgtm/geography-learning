@@ -15,6 +15,23 @@ const plateRows = readFileSync(resolve(projectRoot, 'src/data/plate-codes.csv'),
     return { code: line.slice(0, separator), area: line.slice(separator + 1) }
   })
 
+/**
+ * 县级数据集与邻接拓扑。
+ *
+ * 由 scripts/build-cn-topology.mjs 产出。若尚未构建则跳过县级部分，
+ * 让「只重建行政与车牌事实」的轻量流程仍然可用。
+ */
+function readTopology() {
+  const file = resolve(projectRoot, 'src/data/counties.generated.json')
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'))
+  } catch {
+    return null
+  }
+}
+
+const countyTopology = readTopology()
+
 const provinceGeometries = topology.objects.provinces.geometries
 const prefectureGeometries = topology.objects.prefectures.geometries
 const provincesByPrefix = new Map(
@@ -240,6 +257,8 @@ const prefectureRegions = prefectureGeometries
       verifiedAt: primaryAssignment.verifiedAt,
       confidence: primaryAssignment.confidence,
       plateTrainingEligible: policy?.plateTrainingEligible !== false,
+      // 邻接关系由拓扑精确计算，不手写。
+      neighbors: countyTopology?.prefectureNeighbors?.[id] ?? [],
     }
   })
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -258,6 +277,8 @@ const provinces = provinceGeometries
             : name.endsWith('市')
               ? '直辖市'
               : '省',
+      // 省级与地级的邻接由行政隶属关系确定（地级知道自己的省）。
+      neighbors: countyTopology?.provinceNeighbors?.[id] ?? [],
     }
   })
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -296,7 +317,7 @@ if (
 }
 
 const output = {
-  schemaVersion: 2,
+  schemaVersion: 3,
   datasetVersion: '2026-08-08.1',
   generatedAt: '2026-08-08',
   sourceRetrievedAt: '2026-08-07',
@@ -306,11 +327,23 @@ const output = {
     map: 'https://github.com/BarbarossaWang/cn-atlas',
     plates: 'https://github.com/yescallop/areacodes/blob/master/plate-codes.csv',
     standardMap: 'https://bzdt.tianditu.gov.cn/',
+    counties: countyTopology?.source?.url ?? null,
   },
-  summary: { total: prefectureRegions.length, ...summary },
+  summary: {
+    total: prefectureRegions.length,
+    ...summary,
+    ...(countyTopology
+      ? {
+          counties: countyTopology.counties.length,
+          countyIsolated: countyTopology.summary.countyIsolated,
+        }
+      : {}),
+  },
   provinces,
   regions: prefectureRegions,
   specialRegions,
+  // 县级条目。阶段 1 采集后填充。
+  counties: countyTopology?.counties ?? [],
 }
 
 writeFileSync(
@@ -320,4 +353,6 @@ writeFileSync(
 )
 
 console.log(JSON.stringify(output.summary))
-console.log(`provinces=${provinces.length} specialRegions=${specialRegions.length}`)
+console.log(
+  `provinces=${provinces.length} specialRegions=${specialRegions.length} counties=${output.counties.length}`,
+)

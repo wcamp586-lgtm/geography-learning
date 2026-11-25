@@ -67,7 +67,7 @@ export function sha256(value) {
 }
 
 export function validateProgressShape(progress) {
-  if (!isRecord(progress) || progress.schemaVersion !== 2) {
+  if (!isRecord(progress) || progress.schemaVersion !== 3) {
     return { valid: false, reason: 'progress_schema_invalid' }
   }
   if (

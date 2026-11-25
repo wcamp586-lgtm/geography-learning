@@ -62,6 +62,7 @@ export function resolveStudySettings(
   nextLevel: StudyLevel,
   nextMode: PracticeMode,
   nextProvinceId: string,
+  nextCityId: string | null = current.selectedCityId,
 ): ProgressSettings | null {
   // 切换层级时若目标模式在该层级不可用（如省级没有车牌题），
   // 退回到该层级的第一个可用模式，而不是留下非法组合。
@@ -72,11 +73,13 @@ export function resolveStudySettings(
     level: nextLevel,
     mode: normalizedMode,
     selectedProvinceId: nextProvinceId,
+    selectedCityId: nextLevel === 'county' ? nextCityId : null,
   }
 
   return normalized.level === current.level &&
     normalized.mode === current.mode &&
-    normalized.selectedProvinceId === current.selectedProvinceId
+    normalized.selectedProvinceId === current.selectedProvinceId &&
+    normalized.selectedCityId === current.selectedCityId
     ? null
     : normalized
 }
@@ -92,6 +95,13 @@ export function normalizeStudySettings(settings: ProgressSettings): ProgressSett
   const level = AVAILABLE_LEVELS.includes(settings.level) ? settings.level : 'province'
   const allowed = LEVEL_MODES[level]
   const mode = allowed.includes(settings.mode) ? settings.mode : allowed[0]
-  if (level === settings.level && mode === settings.mode) return settings
-  return { ...settings, level, mode }
+  const selectedCityId = level === 'county' ? (settings.selectedCityId ?? null) : null
+  if (
+    level === settings.level &&
+    mode === settings.mode &&
+    selectedCityId === settings.selectedCityId
+  ) {
+    return settings
+  }
+  return { ...settings, level, mode, selectedCityId }
 }

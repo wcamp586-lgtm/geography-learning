@@ -25,9 +25,9 @@ const goldenMultiCodeMappings: Record<
   '654000': { codes: ['新F', '新D'], roles: ['primary', 'territorial'] },
 }
 
-describe('region catalog schema v2', () => {
+describe('region catalog schema v3', () => {
   it('contains the locked 333-unit administrative scope', () => {
-    expect(regionData.schemaVersion).toBe(2)
+    expect(regionData.schemaVersion).toBe(3)
     expect(regionData.datasetVersion).toBe(DATASET_VERSION)
     expect(regionData.summary).toMatchObject({
       total: 333,

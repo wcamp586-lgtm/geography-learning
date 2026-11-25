@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react'
 import { geoMercator, geoPath } from 'd3-geo'
 import type { Feature, FeatureCollection, GeoJsonProperties, Geometry } from 'geojson'
-import { prefectureFeatures, provinceFeatures } from '../data/map'
+import { countyFeaturesOf, prefectureFeatures, provinceFeatures } from '../data/map'
 import {
   prefectureProvinceIds,
   provincesById,
@@ -204,6 +204,8 @@ const MapSvg = memo(function MapSvg({
 interface AtlasMapProps {
   level: StudyLevel
   selectedProvinceId: string
+  /** 县级训练时聚焦的地级市。 */
+  selectedCityId?: string | null
   targetId: string | null
   selectedValue: string | null
   revealTarget: boolean
@@ -220,6 +222,7 @@ const prefectureProvinceIdSet = new Set(prefectureProvinceIds)
 export const AtlasMap = memo(function AtlasMap({
   level,
   selectedProvinceId,
+  selectedCityId,
   targetId,
   selectedValue,
   revealTarget,
@@ -244,6 +247,29 @@ export const AtlasMap = memo(function AtlasMap({
     [selectedProvinceId],
   )
 
+  /**
+   * 县级轮廓。
+   *
+   * 县级几何按地级市分组存储，地图只取当前聚焦的那一组，
+   * 避免一次性解析全部 7.4 MB。
+   */
+  const countyMapFeatures = useMemo(() => {
+    if (level !== 'county' || !selectedCityId) return []
+    return countyFeaturesOf(selectedCityId).features as MapFeature[]
+  }, [level, selectedCityId])
+
+  const isCounty = level === 'county' && countyMapFeatures.length > 0
+  const mapTitle = level === 'province'
+    ? '全国省级轮廓'
+    : isCounty
+      ? `${provincesById.get(selectedProvinceId)?.name ?? ''}县级轮廓`
+      : provinceName
+  const mapCaption = level === 'province'
+    ? '34 个省级单位'
+    : isCounty
+      ? `${countyMapFeatures.length} 个县级单位`
+      : '省内地级单位与特殊区域'
+
   const handleZoom = (direction: number) => {
     setZoom((current) => Math.min(1.8, Math.max(0.8, current + direction * 0.2)))
   }
@@ -256,8 +282,8 @@ export const AtlasMap = memo(function AtlasMap({
     >
       <div className="atlas-map__topline">
         <div>
-          <strong>{level === 'province' ? '全国省级轮廓' : provinceName}</strong>
-          <span>{level === 'province' ? '34 个省级单位' : '省内地级单位与特殊区域'}</span>
+          <strong>{mapTitle}</strong>
+          <span>{mapCaption}</span>
         </div>
         <button
           type="button"
@@ -270,8 +296,8 @@ export const AtlasMap = memo(function AtlasMap({
         </button>
       </div>
 
-      <div className={`atlas-map__canvas ${level === 'prefecture' ? 'is-split' : ''}`}>
-        {level === 'prefecture' ? (
+      <div className={`atlas-map__canvas ${level !== 'province' ? 'is-split' : ''}`}>
+        {level !== 'province' ? (
           <div className="atlas-map__overview">
             <MapSvg
               features={provinceMapFeatures}
@@ -292,7 +318,7 @@ export const AtlasMap = memo(function AtlasMap({
         ) : null}
         <div className="atlas-map__detail">
           <MapSvg
-            features={level === 'province' ? provinceMapFeatures : detailFeatures}
+            features={isCounty ? countyMapFeatures : level === 'province' ? provinceMapFeatures : detailFeatures}
             width={level === 'province' ? 1000 : 720}
             height={650}
             targetId={targetId}
