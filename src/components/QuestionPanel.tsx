@@ -160,7 +160,7 @@ export function QuestionPanel({
           </div>
         ) : null}
 
-        <MemoryCard content={question.content} name={question.title} fallbackNote={question.note} />
+        <MemoryCard content={question.content} name={question.subject} fallbackNote={question.note} />
       </div>
     </aside>
   )

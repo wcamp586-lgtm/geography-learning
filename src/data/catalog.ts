@@ -1,7 +1,7 @@
 import generated from './regions.generated.json'
 import type { CountyRecord, Province, Region, RegionData, StudyItem, StudyLevel } from './types'
 
-export const regionData = generated as RegionData
+export const regionData = generated as unknown as RegionData
 export const provinces = regionData.provinces
 export const regions = regionData.regions
 export const specialRegions = regionData.specialRegions
@@ -15,6 +15,9 @@ export const provinceItems: StudyItem[] = provinces.map((province) => ({
   level: 'province',
   provinceId: province.id,
   province: province.name,
+  neighbors: province.neighbors,
+  centroid: province.centroid,
+  content: province.content,
 }))
 
 export const prefectureItems: StudyItem[] = regions.map((region) => ({
@@ -32,6 +35,7 @@ export const prefectureItems: StudyItem[] = regions.map((region) => ({
   confidence: region.confidence,
   plateTrainingEligible: region.plateTrainingEligible,
   neighbors: region.neighbors,
+  centroid: region.centroid,
   content: region.content,
 }))
 
@@ -58,6 +62,7 @@ export const countyItems: StudyItem[] = countyRecords.map((county) => ({
   prefectureId: county.prefectureId,
   prefecture: county.prefecture,
   neighbors: county.neighbors,
+  centroid: county.centroid,
 }))
 
 export function itemsForProvince(provinceId: string): StudyItem[] {

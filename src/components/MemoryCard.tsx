@@ -1,8 +1,8 @@
-import type { Content } from '../data/types'
+import type { Content, ContentAnchor, Direction } from '../data/types'
 import { Icon } from './Icon'
 
 interface MemoryCardProps {
-  content: Content | null
+  content: Content | null | undefined
   /** 所属单位名称，作为卡片标题。 */
   name: string
   /** 旧版扁平说明（note），有内容卡片时不再单独展示。 */
@@ -13,6 +13,37 @@ const STATUS_LABELS: Record<Content['status'], string> = {
   'verified': '已核验',
   'pending': '待核',
   'draft': '草稿',
+}
+
+/**
+ * 方位用箭头表达，不写「北」「东」这样的字。
+ *
+ * 一行小标签能省掉的字，一个方向箭头就能省掉，而且更快被眼睛读到——
+ * 读者扫锚点时看的是箭头，不是标签。
+ */
+const DIRECTION_ARROWS: Record<Direction, string> = {
+  'north': '↑',
+  'northeast': '↗',
+  'east': '→',
+  'southeast': '↘',
+  'south': '↓',
+  'southwest': '↙',
+  'west': '←',
+  'northwest': '↖',
+}
+
+function AnchorLine({ anchor }: { anchor: ContentAnchor }) {
+  const arrow = anchor.direction ? DIRECTION_ARROWS[anchor.direction] : null
+  return (
+    <li className={`memory-card__anchor memory-card__anchor--${anchor.kind}`}>
+      {arrow ? (
+        <span className="memory-card__anchor-arrow" aria-hidden="true">
+          {arrow}
+        </span>
+      ) : null}
+      <span>{anchor.text}</span>
+    </li>
+  )
 }
 
 /**
@@ -76,9 +107,9 @@ export function MemoryCard({ content, name, fallbackNote }: MemoryCardProps) {
       {content.anchors?.length ? (
         <div className="memory-card__block">
           <span className="memory-card__label">记忆锚点</span>
-          <ul className="memory-card__list">
-            {content.anchors.map((anchor) => (
-              <li key={anchor}>{anchor}</li>
+          <ul className="memory-card__list memory-card__anchors">
+            {content.anchors.map((anchor, index) => (
+              <AnchorLine key={`${anchor.text}-${index}`} anchor={anchor} />
             ))}
           </ul>
         </div>

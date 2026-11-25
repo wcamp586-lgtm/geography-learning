@@ -18,6 +18,20 @@ export function checkCountyTopology(data, options = {}) {
   const provinceIds = new Set(data.provinces.map((province) => province.id))
   const countyIds = new Set(counties.map((county) => county.id))
 
+  /**
+   * 直辖市是省级单元，不是地级。
+   *
+   * 它们的区是县级单位，父级就是直辖市自己（110000、120000……）。
+   * 所以「县级父级必须有效地级」这条规则要为直辖市开一个口子，
+   * 否则北京的东城区、西城区会被判成孤儿。
+   */
+  const municipalityIds = new Set(
+    data.specialRegions
+      .filter((item) => item.kind === '省级单元')
+      .map((item) => item.id),
+  )
+  const validParents = new Set([...regionIds, ...municipalityIds])
+
   // 1. 三级 ID 全局唯一。
   const allIds = [...regionIds, ...countyIds, ...data.specialRegions.map((item) => item.id)]
   const uniqueIds = new Set(allIds)
@@ -27,9 +41,9 @@ export function checkCountyTopology(data, options = {}) {
     problems.push(`ID 重复: ${[...new Set(duplicates)].slice(0, 10).join(', ')}`)
   }
 
-  // 2. 每个县都有父级，且父级是有效地级。
+  // 2. 每个县都有父级，且父级是有效地级或直辖市。
   const orphanCounties = counties.filter(
-    (county) => !county.prefectureId || !regionIds.has(county.prefectureId),
+    (county) => !county.prefectureId || !validParents.has(county.prefectureId),
   )
   if (orphanCounties.length) {
     problems.push(`父级无效的县: ${orphanCounties.slice(0, 8).map((c) => `${c.id}:${c.name}`).join(', ')}`)
@@ -38,8 +52,10 @@ export function checkCountyTopology(data, options = {}) {
   // 3. 每个县的省份存在，且与父级地级的省份一致。
   const provinceMismatch = counties.filter((county) => {
     const parent = data.regions.find((region) => region.id === county.prefectureId)
-    if (!parent) return false
-    return county.provinceId !== parent.provinceId
+    if (parent) return county.provinceId !== parent.provinceId
+    // 直辖市的区，省份就是直辖市本身。
+    if (municipalityIds.has(county.prefectureId)) return county.provinceId !== county.prefectureId
+    return false
   })
   if (provinceMismatch.length) {
     problems.push(
@@ -101,12 +117,25 @@ export function checkCountyTopology(data, options = {}) {
   }
 
   // 8. 地级邻接同样要对称。
+  //
+  //    直辖市是省级单元，不是地级，它不会出现在地级邻接表里。
+  //    所以「唐山接天津」这种关系，对称性要在省级层面查：
+  //    天津的省际邻接里必须含河北。
   const regionById = new Map(data.regions.map((region) => [region.id, region]))
+  const provinceById = new Map(data.provinces.map((province) => [province.id, province]))
   const prefectureAsymmetric = []
   for (const region of data.regions) {
     for (const neighborId of region.neighbors ?? []) {
       const neighbor = regionById.get(neighborId)
       if (!neighbor) {
+        if (municipalityIds.has(neighborId)) {
+          const municipality = provinceById.get(neighborId)
+          const back = (municipality?.neighbors ?? []).includes(region.provinceId)
+          if (!back) {
+            prefectureAsymmetric.push(`${region.name}→${municipality?.name ?? neighborId}(省级未对称)`)
+          }
+          continue
+        }
         prefectureAsymmetric.push(`${region.name}→${neighborId}(不存在)`)
         continue
       }

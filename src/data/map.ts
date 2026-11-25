@@ -26,26 +26,27 @@ export const nationFeatures = feature(
 /**
  * 县级轮廓。
  *
- * 县级几何按市分组存储（见 build-cn-topology.mjs），
- * 地图进入某个市时只取用那一组，避免一次性解析 7.4 MB。
- * 每组是独立的 TopoJSON，用 topojson-client 还原成 GeoJSON 轮廓。
+ * 县级几何是「全局弧 + 按市分组索引」的结构（见 build-cn-topology.mjs）：
+ * 弧只存一份，各市只引用弧索引，因此总大小与逐市存储持平，
+ * 却能检出跨市邻接（嘉善县与上海金山区接壤）。
+ *
+ * 还原时把全局弧与该市的几何拼成一个临时 Topology，
+ * 再用 topojson-client 还原成 GeoJSON 轮廓。
  */
 interface CountyGeometryBundle {
-  arcs: number[][][]
-  transform?: {
-    scale: [number, number]
-    translate: [number, number]
-  }
-  geometries: {
-    type: string
-    arcs: number[][] | number[][][]
-    properties: GeoJsonProperties
-  }[]
+  type: string
+  arcs: number[][] | number[][][]
+  properties: GeoJsonProperties
 }
 
 const countyBundle = countyGeometryJson as unknown as {
   quantization: number
-  cities: Record<string, CountyGeometryBundle>
+  transform?: {
+    scale: [number, number]
+    translate: [number, number]
+  }
+  arcs: number[][][]
+  cities: Record<string, { geometries: CountyGeometryBundle[] }>
 }
 
 const countyFeatureCache = new Map<string, FeatureCollection<Geometry, GeoJsonProperties>>()
@@ -65,14 +66,17 @@ export function countyFeaturesOf(cityId: string): FeatureCollection<Geometry, Ge
     return empty
   }
 
+  const objects = {
+    counties: { type: 'GeometryCollection', geometries: bundle.geometries },
+  }
   const built = feature(
     {
       type: 'Topology',
-      arcs: bundle.arcs,
-      objects: { counties: { type: 'GeometryCollection', geometries: bundle.geometries } },
-      ...(bundle.transform ? { transform: bundle.transform } : {}),
+      arcs: countyBundle.arcs,
+      objects,
+      ...(countyBundle.transform ? { transform: countyBundle.transform } : {}),
     } as never,
-    { type: 'GeometryCollection', geometries: bundle.geometries } as never,
+    objects.counties as never,
   ) as unknown as FeatureCollection<Geometry, GeoJsonProperties>
 
   countyFeatureCache.set(cityId, built)

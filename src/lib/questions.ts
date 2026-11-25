@@ -20,6 +20,13 @@ export interface Question {
   mode: PracticeMode
   kind: QuestionKind
   title: string
+  /**
+   * 本题所指单位的名称。
+   *
+   * 与 title 分开：看轮廓答名称这类题，title 是「这片轮廓是哪里？」，
+   * 但记忆卡片的标题必须是地名——卡片讲的是这个单位，不是这道题。
+   */
+  subject: string
   prompt: string
   answer: string
   options: string[]
@@ -110,6 +117,7 @@ export function buildQuestion(
       mode,
       kind: 'map',
       title: item.name,
+      subject: item.name,
       prompt: item.level === 'province'
         ? `请在全国地图上点出${item.name}`
         : `请在${item.province}内点出${item.name}`,
@@ -129,6 +137,7 @@ export function buildQuestion(
       mode,
       kind: 'choice',
       title: '这片轮廓是哪里？',
+      subject: item.name,
       prompt: item.level === 'province' ? '观察高亮的省级轮廓' : `观察${item.province}内高亮的轮廓`,
       answer: item.name,
       options: optionsFor(
@@ -157,6 +166,7 @@ export function buildQuestion(
       mode,
       kind: 'choice',
       title: item.name,
+      subject: item.name,
       prompt: '选择它的主车牌代码',
       answer: item.primaryPlate ?? '',
       options: optionsFor(
@@ -189,6 +199,7 @@ export function buildQuestion(
       mode,
       kind: 'choice',
       title: item.name,
+      subject: item.name,
       prompt: '下列哪个与它接壤？',
       answer: answerName,
       options: optionsFor(answerName, [...neighbors.map((n) => n.name), ...distractorPool], `${item.id}:${mode}`, variation),
@@ -210,6 +221,7 @@ export function buildQuestion(
       mode,
       kind: 'input',
       title: item.name,
+      subject: item.name,
       prompt: target.prompt,
       answer: target.answer,
       options: [],
@@ -247,6 +259,7 @@ export function buildQuestion(
     mode,
     kind: 'choice',
     title: askedPlate,
+    subject: item.name,
     prompt: '这块车牌来自哪个地级单位？',
     answer: item.name,
     options: optionsFor(

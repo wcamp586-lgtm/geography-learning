@@ -17,13 +17,16 @@
     "test:county": "node scripts/verify-county.mjs",
     "lint": "eslint . --max-warnings 0",
     "check:data": "node scripts/check-data.mjs",
-    "verify": "npm run check:data && npm test && npm run lint && npm run build && npm run test:file-protocol && npm run test:modes && npm run test:county",
+    "verify": "npm run check:data && npm run check:content && npm test && npm run lint && npm run build && npm run test:file-protocol && npm run test:modes && npm run test:content && npm run test:sources",
     "release": "node scripts/release-local.mjs",
     "install:local": "node scripts/install-local.mjs",
     "install:local:shortcut": "node scripts/install-local.mjs --create-shortcut",
     "install:local:windows": "powershell -ExecutionPolicy Bypass -File scripts/install-local.ps1 -CreateDesktopShortcut",
     "soak": "node scripts/soak/run-soak.mjs",
-    "soak:dry": "node scripts/soak/run-soak.mjs --dry-run"
+    "soak:dry": "node scripts/soak/run-soak.mjs --dry-run",
+    "check:content": "node scripts/check-content.mjs",
+    "test:sources": "node scripts/verify-sources.mjs",
+    "test:content": "node scripts/verify-content.mjs"
   },
   "dependencies": {
     "cn-atlas": "^0.1.2",

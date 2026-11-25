@@ -1059,6 +1059,50 @@ svg {
   background: var(--red);
 }
 
+/*
+ * 记忆锚点。
+ *
+ * 方位用箭头表达而不是写「北」「东」：一行小标签能省掉的字，
+ * 一个方向箭头就能省掉，而且更快被眼睛读到——读者扫锚点时
+ * 看的是箭头，不是标签。
+ */
+/*
+ * 用 flex 而不是 grid：没有方向箭头的锚点只有一段文字，
+ * grid 会把这段文字自动放进第一列（箭头那一列，20px 宽），
+ * 结果就是每个字独占一行。用 flex 时箭头占固定宽度、
+ * 文字自然铺开，两种锚点的排版才一致。
+ */
+.memory-card__anchors li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  /* 文字统一缩进 20px，有箭头与没箭头的锚点文字才对得齐。 */
+  padding-left: 20px;
+}
+
+.memory-card__anchors li::before {
+  display: none;
+}
+
+.memory-card__anchor-arrow {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  color: var(--red);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.memory-card__anchor--position {
+  color: var(--ink-soft);
+}
+
+.memory-card__anchor--shape {
+  color: var(--ink);
+}
+
 .memory-card__note {
   margin: 0;
   font-size: 13px;
@@ -1505,6 +1549,80 @@ svg {
   color: var(--jade);
   font-family: var(--display);
   font-size: 25px;
+}
+
+/*
+ * 省级视图里的下辖清单。
+ *
+ * 不用标签堆：每个地级市一行，名字与车牌码靠字号分层，
+ * 整份清单扫一眼就知道这个省有多大。
+ */
+.province-members {
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.province-members__label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.province-members ul {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.province-members button {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .16s ease;
+}
+
+.province-members button:hover {
+  background: rgb(255 255 255 / 62%);
+}
+
+.province-members button strong {
+  color: var(--red);
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+button.region-inspector__province {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.region-inspector__province:hover {
+  color: var(--red);
 }
 
 .region-note {

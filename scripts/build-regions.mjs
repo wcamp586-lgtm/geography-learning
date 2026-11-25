@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 
@@ -14,6 +14,29 @@ const plateRows = readFileSync(resolve(projectRoot, 'src/data/plate-codes.csv'),
     const separator = line.indexOf(',')
     return { code: line.slice(0, separator), area: line.slice(separator + 1) }
   })
+
+/**
+ * 内容库。
+ *
+ * 内容是人工撰写并逐条核验过的，单独放在 src/data/content/ 下，
+ * 与行政事实、车牌事实分开——三者来源不同、核验方式不同、更新频率也不同。
+ */
+function readContentLibrary() {
+  const dir = resolve(projectRoot, 'src', 'data', 'content')
+  const entries = new Map()
+  let revision = ''
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.json')) continue
+    const parsed = JSON.parse(readFileSync(resolve(dir, file), 'utf8'))
+    revision = parsed.revision ?? revision
+    for (const entry of parsed.entries ?? []) {
+      entries.set(entry.id, entry.content)
+    }
+  }
+  return { entries, revision }
+}
+
+const contentLibrary = readContentLibrary()
 
 /**
  * 县级数据集与邻接拓扑。
@@ -259,6 +282,13 @@ const prefectureRegions = prefectureGeometries
       plateTrainingEligible: policy?.plateTrainingEligible !== false,
       // 邻接关系由拓扑精确计算，不手写。
       neighbors: countyTopology?.prefectureNeighbors?.[id] ?? [],
+      // 形心：记忆锚点写「北邻苏州」时，门禁拿它验证方位。
+      ...(countyTopology?.prefectureCentroids?.[id]
+        ? { centroid: countyTopology.prefectureCentroids[id] }
+        : {}),
+      // 内容来自人工撰写并核验过的内容库。没有就不写这个键，
+      // 免得 JSON 里躺着一堆 null。
+      ...(contentLibrary.entries.has(id) ? { content: contentLibrary.entries.get(id) } : {}),
     }
   })
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -277,8 +307,14 @@ const provinces = provinceGeometries
             : name.endsWith('市')
               ? '直辖市'
               : '省',
-      // 省级与地级的邻接由行政隶属关系确定（地级知道自己的省）。
-      neighbors: countyTopology?.provinceNeighbors?.[id] ?? [],
+      // 地理邻接的省级单位：由地级邻接推得，直辖市从县级邻接推得。
+      neighbors: countyTopology?.provinceAdjacency?.[id] ?? [],
+      // 下辖的地级单位。
+      members: countyTopology?.provinceNeighbors?.[id] ?? [],
+      ...(countyTopology?.provinceCentroids?.[id]
+        ? { centroid: countyTopology.provinceCentroids[id] }
+        : {}),
+      ...(contentLibrary.entries.has(id) ? { content: contentLibrary.entries.get(id) } : {}),
     }
   })
   .sort((a, b) => a.id.localeCompare(b.id))
@@ -329,6 +365,7 @@ const output = {
     standardMap: 'https://bzdt.tianditu.gov.cn/',
     counties: countyTopology?.source?.url ?? null,
   },
+  contentRevision: contentLibrary.revision,
   summary: {
     total: prefectureRegions.length,
     ...summary,

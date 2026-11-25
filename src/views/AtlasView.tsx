@@ -1,8 +1,11 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { AtlasMap } from '../components/AtlasMap'
 import { Icon } from '../components/Icon'
+import { MemoryCard } from '../components/MemoryCard'
 import {
   prefectureProvinceIds,
+  provinces,
+  provincesById,
   regionData,
   regions,
   regionsById,
@@ -32,14 +35,32 @@ const confidenceLabels: Record<PlateConfidence, string> = {
 export function AtlasView() {
   const [selectedProvinceId, setSelectedProvinceId] = useState('330000')
   const [selectedRegionId, setSelectedRegionId] = useState('330200')
+  /**
+   * 检查器看的是省还是地级。
+   *
+   * 省级这一层不是摆设：每个省都有「性格」与「由来」，
+   * 不给地方看，内容库就只剩一半。而训练页的抽题顺序由复习算法决定，
+   * 想看某个省的内容只能靠碰运气——查阅页才是查得到的地方。
+   */
+  const [inspectLevel, setInspectLevel] = useState<'province' | 'prefecture'>('prefecture')
   const [query, setQuery] = useState('')
   const normalizedQuery = query.trim().toLowerCase()
   const deferredQuery = useDeferredValue(normalizedQuery)
   const selectedRegion = regionsById.get(selectedRegionId)
+  const selectedProvince = provincesById.get(selectedProvinceId)
 
   const searchResults = useMemo(() => {
     if (!deferredQuery) return []
-    return regions
+    const provinceHits = provinces
+      .filter((province) => province.name.toLowerCase().includes(deferredQuery))
+      .slice(0, 3)
+      .map((province) => ({
+        id: province.id,
+        name: province.name,
+        badge: province.category,
+        note: '省级',
+      }))
+    const regionHits = regions
       .filter((region) => {
         const haystack = [
           region.name,
@@ -52,6 +73,13 @@ export function AtlasView() {
         return haystack.includes(deferredQuery)
       })
       .slice(0, 8)
+      .map((region) => ({
+        id: region.id,
+        name: region.name,
+        badge: region.primaryPlate,
+        note: region.province,
+      }))
+    return [...provinceHits, ...regionHits].slice(0, 9)
   }, [deferredQuery])
 
   const selectRegion = (id: string) => {
@@ -59,19 +87,34 @@ export function AtlasView() {
     if (!region) return
     setSelectedRegionId(id)
     setSelectedProvinceId(region.provinceId)
+    setInspectLevel('prefecture')
   }
 
   const selectSearchResult = (id: string) => {
-    selectRegion(id)
+    if (provincesById.has(id)) {
+      selectProvince(id)
+    } else {
+      selectRegion(id)
+    }
     setQuery('')
   }
 
   const selectProvince = (id: string) => {
     if (!prefectureProvinceIds.includes(id)) return
     setSelectedProvinceId(id)
+    setInspectLevel('province')
     const first = regions.find((region) => region.provinceId === id)
     if (first) setSelectedRegionId(first.id)
   }
+
+  /** 从省级视图下钻到某个地级市。 */
+  const drillIntoRegion = (id: string) => {
+    selectRegion(id)
+    setInspectLevel('prefecture')
+  }
+
+  /** 回到省级视图，看全省内容与下辖清单。 */
+  const backToProvince = () => setInspectLevel('province')
 
   return (
     <main className="content-view atlas-view">
@@ -93,8 +136,8 @@ export function AtlasView() {
               {searchResults.map((region) => (
                 <button key={region.id} type="button" onClick={() => selectSearchResult(region.id)}>
                   <span>{region.name}</span>
-                  <strong>{region.primaryPlate}</strong>
-                  <small>{region.province}</small>
+                  <strong>{region.badge}</strong>
+                  <small>{region.note}</small>
                 </button>
               ))}
             </div>
@@ -121,9 +164,39 @@ export function AtlasView() {
           forceLabels
         />
         <aside className="region-inspector">
-          {selectedRegion ? (
+          {inspectLevel === 'province' && selectedProvince ? (
             <>
-              <span className="region-inspector__province">{selectedRegion.province}</span>
+              <span className="region-inspector__province">省级视图</span>
+              <h2>{selectedProvince.name}</h2>
+              <p className="region-inspector__meta">
+                {selectedProvince.category} · 行政代码 {selectedProvince.id}
+              </p>
+
+              <MemoryCard content={selectedProvince.content} name={selectedProvince.name} />
+
+              <div className="province-members">
+                <span className="province-members__label">下辖地级单位</span>
+                <ul>
+                  {regions
+                    .filter((region) => region.provinceId === selectedProvince.id)
+                    .map((region) => (
+                      <li key={region.id}>
+                        <button type="button" onClick={() => drillIntoRegion(region.id)}>
+                          <span>{region.name}</span>
+                          <strong>{region.primaryPlate}</strong>
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            </>
+          ) : null}
+
+          {inspectLevel === 'prefecture' && selectedRegion ? (
+            <>
+              <button type="button" className="region-inspector__province" onClick={backToProvince}>
+                {selectedRegion.province} · 看全省
+              </button>
               <h2>{selectedRegion.name}</h2>
               <p className="region-inspector__meta">
                 {selectedRegion.type} · 行政代码 {selectedRegion.id}
@@ -191,6 +264,8 @@ export function AtlasView() {
               {selectedRegion.note ? (
                 <p className="region-note"><Icon name="info" />{selectedRegion.note}</p>
               ) : null}
+
+              <MemoryCard content={selectedRegion.content} name={selectedRegion.name} />
             </>
           ) : null}
           <div className="data-scope-note">

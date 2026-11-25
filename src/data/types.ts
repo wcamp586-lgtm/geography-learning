@@ -32,6 +32,8 @@ export interface Region {
   plateTrainingEligible: boolean
   /** 邻接的同级单位 id，由拓扑精确计算，不手写。 */
   neighbors?: string[]
+  /** 几何中心 [经度, 纬度]，用于校验记忆锚点里的方位。 */
+  centroid?: [number, number] | null
   /** 该单位承载的内容，见 Content。 */
   content?: Content
 }
@@ -40,6 +42,14 @@ export interface Province {
   id: string
   name: string
   category: ProvinceCategory
+  /** 地理邻接的省级单位 id，由地级邻接推得。 */
+  neighbors?: string[]
+  /** 下辖的地级单位 id。 */
+  members?: string[]
+  /** 几何中心 [经度, 纬度]，用于校验记忆锚点里的方位。 */
+  centroid?: [number, number] | null
+  /** 该单位承载的内容，见 Content。 */
+  content?: Content
 }
 
 export interface SpecialRegion {
@@ -60,6 +70,8 @@ export interface CountyRecord {
   /** 岛屿与飞地型政区没有陆上邻居，属地理事实。 */
   isolated: boolean
   neighbors: string[]
+  /** 几何中心 [经度, 纬度]，用于校验记忆锚点里的方位。 */
+  centroid?: [number, number] | null
 }
 
 export interface RegionData {
@@ -115,8 +127,61 @@ export interface StudyItem {
   plateTrainingEligible?: boolean
   /** 邻接的同级单位 id，由拓扑精确计算，不手写。 */
   neighbors?: string[]
+  /** 几何中心 [经度, 纬度]，用于校验记忆锚点里的方位。 */
+  centroid?: [number, number] | null
   /** 该单位承载的内容，见 Content。 */
   content?: Content
+}
+
+export interface ContentSource {
+  url: string
+  note: string
+  /**
+   * 来源中支撑本条内容的原文片段。
+   *
+   * 带着它，来源就不再是一个「看起来像回事的链接」，而是可以逐句核对的
+   * 凭据：核验脚本打开页面，确认这些字确实写在页面上。
+   * 页面改了、话被删了，门禁就会失败。
+   */
+  keywords?: string[]
+}
+
+/**
+ * 记忆锚点的种类。
+ *
+ *   position —— 它在省内的位置（东南角、北端……）
+ *   neighbor  —— 它与谁接壤
+ *   shape    —— 它的轮廓特征
+ */
+export type AnchorKind = 'position' | 'neighbor' | 'shape'
+
+/** 八方位。 */
+export type Direction =
+  | 'north'
+  | 'northeast'
+  | 'east'
+  | 'southeast'
+  | 'south'
+  | 'southwest'
+  | 'west'
+  | 'northwest'
+
+/**
+ * 一条记忆锚点。
+ *
+ * 锚点是内容里最容易被编造的部分——「北邻苏州」听起来合理，
+ * 但苏州可能在它西南边。因此锚点带结构化字段：
+ * neighbor 指明依赖哪个邻接单位，direction 指明方位，
+ * 门禁拿拓扑与形心逐条比对。
+ */
+export interface ContentAnchor {
+  /** 面向记忆的短句。 */
+  text: string
+  kind: AnchorKind
+  /** 依赖的邻接单位 id。门禁会比对拓扑计算结果。 */
+  neighbor?: string
+  /** 相对方向。门禁会比对形心方位。 */
+  direction?: Direction
 }
 
 /**
@@ -128,11 +193,6 @@ export interface StudyItem {
  */
 export type ContentStatus = 'verified' | 'pending' | 'draft'
 
-export interface ContentSource {
-  url: string
-  note: string
-}
-
 export interface Content {
   /** 性格：在区域中的角色与气质 */
   character?: string
@@ -141,9 +201,17 @@ export interface Content {
   /** 地标：可视觉化的记忆锚 */
   landmarks?: string[]
   /** 记忆锚点：与方位、邻接结合 */
-  anchors?: string[]
+  anchors?: ContentAnchor[]
   /** 易混对象 */
   confusables?: string[]
+  /**
+   * 正文提到的行政区名。
+   *
+   * 显式列出，而不是靠正则从散文里猜——猜出来的候选里混着
+   * 「城市」「景区」这类普通名词，误报太多反而没人看。
+   * 列出来的是承诺：这些名字必须在名录里（或在历史地名白名单里）。
+   */
+  mentions?: string[]
   sources: ContentSource[]
   verifiedAt: string | null
   status: ContentStatus

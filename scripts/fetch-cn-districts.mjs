@@ -41,6 +41,26 @@ function loadPrefectureRegions() {
   }))
 }
 
+/**
+ * 直辖市。
+ *
+ * 直辖市是省级单元，没有下级地级，因此在 333 地级名录里缺席。
+ * 但它们与邻省是陆地接壤的（上海金山区与浙江嘉善县接壤），
+ * 要算出完整的省际邻接，就必须把直辖市的区界也采下来。
+ *
+ * 只取四个直辖市。香港、澳门虽是省级单元，但区划是「无实际管治」，
+ * 与内陆省份没有陆地接壤；台湾的县级区划在这套数据源里没有。
+ */
+function loadMunicipalities() {
+  const data = readJson(path.join(projectRoot, 'src', 'data', 'regions.generated.json'))
+  const municipalityIds = new Set(
+    data.provinces.filter((province) => province.category === '直辖市').map((province) => province.id),
+  )
+  return data.specialRegions
+    .filter((region) => region.kind === '省级单元' && municipalityIds.has(region.id))
+    .map((region) => ({ id: region.id, name: region.name }))
+}
+
 async function fetchWithRetry(code, kind) {
   const file = path.join(rawDir, `${code}_${kind}.json`)
   if (existsSync(file)) {
@@ -102,6 +122,7 @@ async function mapLimit(items, limit, worker) {
 const regions = loadPrefectureRegions()
 const provinceIds = [...new Set(regions.map((region) => region.provinceId))].sort()
 const cityIds = regions.map((region) => region.id)
+const municipalities = loadMunicipalities()
 
 /**
  * 不设区的地级市：本身没有下级县级单位，接口 404 是预期结果。
@@ -109,33 +130,34 @@ const cityIds = regions.map((region) => region.id)
  */
 const NO_COUNTY_CITIES = new Set(['441900', '442000', '460400', '620200'])
 
-console.log(`准备采集：${provinceIds.length} 个省 + ${cityIds.length} 个市 = ${provinceIds.length + cityIds.length} 次请求`)
+const tasks = [
+  ...provinceIds.map((code) => ({ code, kind: 'province' })),
+  ...cityIds.map((code) => ({ code, kind: 'city' })),
+  ...municipalities.map((region) => ({ code: region.id, kind: 'municipality' })),
+]
+
+console.log(
+  `准备采集：${provinceIds.length} 个省 + ${cityIds.length} 个市 + ${municipalities.length} 个直辖市 = ${tasks.length} 次请求`,
+)
 console.log(`其中 ${NO_COUNTY_CITIES.size} 个为不设区地级市，无下级，预期返回 404`)
 
-const progress = { done: 0, total: provinceIds.length + cityIds.length }
+const progress = { done: 0, total: tasks.length }
 const failures = []
 const expectedEmpty = []
 
-const results = await mapLimit(
-  [
-    ...provinceIds.map((code) => ({ code, kind: 'province' })),
-    ...cityIds.map((code) => ({ code, kind: 'city' })),
-  ],
-  CONCURRENCY,
-  async (task) => {
-    const result = await fetchWithRetry(task.code, task.kind)
-    progress.done += 1
-    if (result.features === 0) {
-      const expected = task.kind === 'city' && NO_COUNTY_CITIES.has(task.code)
-      if (expected) expectedEmpty.push(task.code)
-      else failures.push(result)
-      process.stdout.write(`\r[${progress.done}/${progress.total}] ${expected ? '—' : '✗'} ${task.code} ${result.error ?? '空'}      `)
-    } else {
-      process.stdout.write(`\r[${progress.done}/${progress.total}] ✓ ${task.code} ${result.features} 个${result.cached ? '（缓存）' : ''}          `)
-    }
-    return result
-  },
-)
+const results = await mapLimit(tasks, CONCURRENCY, async (task) => {
+  const result = await fetchWithRetry(task.code, task.kind)
+  progress.done += 1
+  if (result.features === 0) {
+    const expected = task.kind === 'city' && NO_COUNTY_CITIES.has(task.code)
+    if (expected) expectedEmpty.push(task.code)
+    else failures.push(result)
+    process.stdout.write(`\r[${progress.done}/${progress.total}] ${expected ? '—' : '✗'} ${task.code} ${result.error ?? '空'}      `)
+  } else {
+    process.stdout.write(`\r[${progress.done}/${progress.total}] ✓ ${task.code} ${result.features} 个${result.cached ? '（缓存）' : ''}          `)
+  }
+  return result
+})
 
 console.log('\n')
 console.log(JSON.stringify({
