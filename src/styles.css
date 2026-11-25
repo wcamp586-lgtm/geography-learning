@@ -97,7 +97,7 @@ svg {
   grid-template-columns: 250px minmax(430px, 1fr) auto;
   align-items: center;
   gap: 20px;
-  padding: 0 28px 0 42px;
+  padding: 0 32px;
   border-bottom: 1px solid var(--line-soft);
   background: rgb(247 244 236 / 96%);
   backdrop-filter: blur(12px);
@@ -286,7 +286,7 @@ svg {
   align-items: flex-start;
   justify-content: space-between;
   gap: 26px;
-  padding: 32px 32px 18px 50px;
+  padding: 32px 32px 16px 48px;
 }
 
 .training-heading h1,
@@ -402,7 +402,7 @@ svg {
 }
 
 .review-pause-note {
-  margin: 0 32px 14px 50px;
+  margin: 0 32px 16px 48px;
   padding: 10px 14px;
   display: flex;
   align-items: center;
@@ -693,7 +693,7 @@ svg {
 
 .question-panel {
   min-width: 0;
-  margin: 12px 18px 12px 10px;
+  margin: 16px;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--ink);
@@ -926,23 +926,256 @@ svg {
 
 .question-note {
   margin-top: auto;
-  padding-top: 14px;
+  padding-top: 16px;
   display: flex;
   align-items: flex-start;
   gap: 8px;
   color: var(--ink-soft);
-  font-size: 11px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .question-note svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex: 0 0 auto;
 }
 
+/* 记忆卡片：内容靠容器与字重分层，不靠小标签堆叠。 */
+.memory-card {
+  margin-top: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 46%);
+}
+
+.memory-card--plain {
+  padding: 16px 20px;
+  background: transparent;
+  border-style: dashed;
+}
+
+.memory-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.memory-card__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+
+.memory-card__status {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.memory-card__status--pending {
+  color: #8a5f13;
+  background: #f5edcf;
+}
+
+.memory-card__status--draft {
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+/* 性格：卡片里最显眼的一段，字号最大。 */
+.memory-card__character {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: .04em;
+  color: var(--ink);
+}
+
+/* 每一段：标签极轻，正文承担信息。 */
+.memory-card__block {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.memory-card__label {
+  padding-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--ink-soft);
+}
+
+.memory-card__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.memory-card__list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.memory-card__list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.memory-card__list li::before {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  content: "";
+  background: var(--line);
+}
+
+.memory-card__list--warn li::before {
+  background: var(--red);
+}
+
+.memory-card__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.memory-card__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.memory-card__foot svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+/* 输入型作答 */
+.dictation {
+  display: grid;
+  gap: 12px;
+}
+
+.dictation__field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.dictation__input {
+  min-width: 0;
+  min-height: 68px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+.dictation__input::placeholder {
+  color: var(--ink-soft);
+  font-size: 17px;
+  letter-spacing: .04em;
+}
+
+.dictation__input:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.dictation__field.is-correct .dictation__input {
+  border-color: var(--jade);
+  color: var(--jade);
+}
+
+.dictation__field.is-wrong .dictation__input {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.dictation__submit {
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  color: white;
+  background: var(--ink);
+  font-size: 15px;
+}
+
+.dictation__submit:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+.dictation__result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.dictation__result svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dictation__result.is-correct {
+  color: var(--jade);
+}
+
+.dictation__result.is-wrong {
+  color: var(--red);
+}
+
+.dictation__hint {
+  margin: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
 .training-queue {
-  margin: 12px 18px 18px 22px;
+  margin: 12px 16px 16px 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border: 1px solid var(--line-soft);
@@ -955,7 +1188,7 @@ svg {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
   border-right: 1px solid var(--line-soft);
 }
 
@@ -983,7 +1216,7 @@ svg {
 
 .content-view {
   min-height: calc(100vh - 88px);
-  padding: 34px 34px 48px 46px;
+  padding: 32px 32px 48px 48px;
 }
 
 .view-heading {
@@ -1108,7 +1341,7 @@ svg {
 }
 
 .region-inspector {
-  padding: 34px 26px;
+  padding: 32px 24px;
   border-left: 1px solid var(--ink);
   background: rgb(249 247 241 / 92%);
 }
@@ -1131,113 +1364,122 @@ svg {
   font-size: 12px;
 }
 
-.plate-display {
-  margin: 28px 0 16px;
-  min-height: 100px;
+/* 车牌卡片：一张卡片承载主码与全部补充码，层级靠字号与留白，不靠标签堆。 */
+.plate-card {
+  margin: 24px 0 18px;
+  padding: 20px;
   display: grid;
-  place-items: center;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  gap: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 52%);
 }
 
-.plate-display span,
-.supplemental-plates span {
+.plate-card__primary {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+}
+
+.plate-card__label {
   color: var(--ink-soft);
-  font-size: 11px;
-  letter-spacing: .1em;
+  font-size: 12px;
+  letter-spacing: .12em;
 }
 
-.plate-display strong {
+.plate-card__code {
   color: var(--red);
   font-family: var(--display);
-  font-size: 42px;
+  font-size: 46px;
+  font-weight: 500;
+  line-height: 1.1;
   letter-spacing: .08em;
 }
 
-.plate-assignments {
+.plate-card__provenance {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.plate-card__others {
+  margin: 0;
+  padding: 0;
   display: grid;
-  gap: 10px;
-  margin: 0 0 18px;
+  gap: 12px;
+  list-style: none;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
 }
 
-.plate-assignment {
-  padding: 13px 14px;
-  border: 1px solid var(--line-soft);
-  border-left: 3px solid var(--ink-soft);
-  border-radius: 7px;
-  background: rgb(247 244 236 / 74%);
+.plate-card__other {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 4px 10px;
 }
 
-.plate-assignment--primary {
-  border-left-color: var(--red);
-  background: rgb(247 231 226 / 48%);
-}
-
-.plate-assignment--parallel {
-  border-left-color: var(--jade);
-}
-
-.plate-assignment--territorial {
-  border-left-color: var(--blue);
-}
-
-.plate-assignment--legacy,
-.plate-assignment--special {
-  border-left-color: var(--ink-soft);
-  background: rgb(239 234 224 / 62%);
-}
-
-.plate-assignment__heading {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.plate-assignment__heading strong {
-  margin-right: auto;
-  color: var(--red);
+.plate-card__other strong {
+  grid-row: 1 / 3;
+  color: var(--ink);
   font-family: var(--display);
   font-size: 24px;
+  font-weight: 500;
   letter-spacing: .06em;
 }
 
-.plate-assignment__heading span {
-  padding: 3px 6px;
-  border: 1px solid var(--line-soft);
-  border-radius: 99px;
+.plate-card__role {
   color: var(--ink-soft);
-  background: rgb(255 255 255 / 42%);
-  font-size: 9px;
-  line-height: 1.2;
-  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .1em;
 }
 
-.plate-assignment p {
-  margin: 8px 0 0;
-  color: var(--ink-soft);
-  font-size: 11px;
-  line-height: 1.55;
+.plate-card__scope {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
 }
 
-.plate-assignment small {
-  display: block;
-  margin-top: 8px;
+.plate-card__note {
+  grid-column: 2;
+  font-size: 13px;
+  line-height: 1.65;
   color: var(--ink-soft);
-  font-size: 10px;
-  line-height: 1.5;
 }
 
-.plate-assignment a {
-  margin-top: 7px;
+.plate-card__other .plate-card__provenance {
+  grid-column: 2;
+  font-size: 12px;
+}
+
+.plate-card__other--parallel strong {
+  color: var(--jade);
+}
+
+.plate-card__other--territorial strong {
+  color: var(--blue);
+}
+
+.plate-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.plate-card__foot a {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: 11px;
+  gap: 4px;
+  font-size: 12px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.plate-assignment a svg {
+.plate-card__foot a svg {
   width: 14px;
   height: 14px;
 }
@@ -1266,18 +1508,24 @@ svg {
 }
 
 .region-note {
+  margin: 0 0 18px;
+  padding: 14px 16px;
   display: flex;
-  gap: 7px;
-  padding: 10px;
-  border-left: 2px solid var(--red);
-  background: var(--red-soft);
-  line-height: 1.6;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  color: var(--ink);
+  background: rgb(255 255 255 / 52%);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .region-note svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex: 0 0 auto;
+  color: var(--red);
 }
 
 .region-inspector > a,
@@ -1322,7 +1570,7 @@ svg {
   display: grid;
   grid-template-columns: 44px minmax(180px, 1fr) minmax(330px, .9fr) auto;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -1434,13 +1682,12 @@ svg {
 }
 
 .progress-summary > div {
-  min-height: 135px;
+  min-height: 132px;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 7px;
-  flex-wrap: wrap;
-  align-content: center;
+  gap: 6px;
   border-right: 1px solid var(--line-soft);
 }
 
@@ -1458,11 +1705,17 @@ svg {
 .progress-summary strong {
   color: var(--red);
   font-family: var(--display);
-  font-size: 43px;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1;
 }
 
-.progress-summary small {
+.progress-summary strong small {
+  margin-left: 4px;
   color: var(--ink-soft);
+  font-family: var(--sans, inherit);
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .today-line {
@@ -1575,41 +1828,45 @@ svg {
   background: var(--red-soft);
 }
 
-.data-health dl {
-  margin: 19px 0 17px;
+.data-health__facts {
+  margin: 20px 0 16px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.data-health dl > div {
+.data-health__facts > div {
   min-width: 0;
-  padding: 12px 13px;
-  border-right: 1px solid var(--line-soft);
+  display: grid;
+  gap: 4px;
+  align-content: start;
 }
 
-.data-health dl > div:first-child {
-  padding-left: 0;
-}
-
-.data-health dl > div:last-child {
-  padding-right: 0;
-  border-right: 0;
-}
-
-.data-health dt {
+.data-health__facts dt {
   color: var(--ink-soft);
-  font-size: 10px;
-  letter-spacing: .05em;
+  font-size: 12px;
 }
 
-.data-health dd {
-  margin: 5px 0 0;
+.data-health__facts dd {
+  margin: 0;
   overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.data-health__pending {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #784039;
+  background: var(--red-soft);
+  font-size: 13px;
+}
+
+.data-health__version {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
   font-size: 12px;
-  font-weight: 600;
-  line-height: 1.45;
 }
 
 .data-health__actions {
@@ -2129,7 +2386,7 @@ svg {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) auto;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   border-bottom: 1px solid var(--line-soft);
 }
 

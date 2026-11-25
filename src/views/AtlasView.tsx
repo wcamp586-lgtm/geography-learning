@@ -125,37 +125,72 @@ export function AtlasView() {
             <>
               <span className="region-inspector__province">{selectedRegion.province}</span>
               <h2>{selectedRegion.name}</h2>
-              <p>{selectedRegion.type} · 行政代码 {selectedRegion.id}</p>
-              <div className="plate-display">
-                <span>主代码</span>
-                <strong>{selectedRegion.primaryPlate}</strong>
-              </div>
-              <div className="plate-assignments" aria-label="车牌代码口径">
-                {selectedRegion.plateAssignments.map((assignment) => (
-                  <article className={`plate-assignment plate-assignment--${assignment.role}`} key={assignment.code}>
-                    <div className="plate-assignment__heading">
-                      <strong>{assignment.code}</strong>
-                      <span>{roleLabels[assignment.role]}</span>
-                      <span>{statusLabels[assignment.newIssueStatus]}</span>
-                    </div>
-                    <p>{assignment.scope}</p>
-                    {assignment.note ? <p>{assignment.note}</p> : null}
-                    <small>
-                      {confidenceLabels[assignment.confidence]}
-                      {assignment.verifiedAt ? ` · 核验于 ${assignment.verifiedAt}` : ' · 尚无逐条核验日期'}
-                    </small>
-                    <a href={assignment.sourceUrl} target="_blank" rel="noreferrer">
-                      此代码来源 <Icon name="chevron" />
+              <p className="region-inspector__meta">
+                {selectedRegion.type} · 行政代码 {selectedRegion.id}
+              </p>
+
+              <div className="plate-card">
+                <div className="plate-card__primary">
+                  {selectedRegion.plateAssignments.length > 1 ? (
+                    <span className="plate-card__label">主代码</span>
+                  ) : null}
+                  <strong className="plate-card__code">{selectedRegion.primaryPlate}</strong>
+                  {(() => {
+                    const primary = selectedRegion.plateAssignments.find(
+                      (assignment) => assignment.code === selectedRegion.primaryPlate,
+                    )
+                    if (!primary) return null
+                    return (
+                      <span className="plate-card__provenance">
+                        {confidenceLabels[primary.confidence]}
+                        {primary.newIssueStatus !== 'unknown' ? ` · ${statusLabels[primary.newIssueStatus]}` : ''}
+                        {primary.verifiedAt ? ` · 核验于 ${primary.verifiedAt}` : ''}
+                      </span>
+                    )
+                  })()}
+                </div>
+
+                {selectedRegion.plateAssignments.length > 1 ? (
+                  <ul className="plate-card__others">
+                    {selectedRegion.plateAssignments
+                      .filter((assignment) => assignment.code !== selectedRegion.primaryPlate)
+                      .map((assignment) => (
+                        <li key={assignment.code} className={`plate-card__other plate-card__other--${assignment.role}`}>
+                          <strong>{assignment.code}</strong>
+                          <span className="plate-card__role">{roleLabels[assignment.role]}</span>
+                          <span className="plate-card__scope">{assignment.scope}</span>
+                          {assignment.note ? (
+                            <span className="plate-card__note">{assignment.note}</span>
+                          ) : null}
+                          <span className="plate-card__provenance">
+                            {confidenceLabels[assignment.confidence]}
+                            {assignment.newIssueStatus !== 'unknown' ? ` · ${statusLabels[assignment.newIssueStatus]}` : ''}
+                            {assignment.verifiedAt ? ` · 核验于 ${assignment.verifiedAt}` : ''}
+                          </span>
+                        </li>
+                      ))}
+                  </ul>
+                ) : null}
+
+                <footer className="plate-card__foot">
+                  {selectedRegion.plateAssignments.map((assignment) => (
+                    <a key={assignment.code} href={assignment.sourceUrl} target="_blank" rel="noreferrer">
+                      {assignment.code === selectedRegion.primaryPlate ? '主代码来源' : `${assignment.code} 来源`}
+                      <Icon name="chevron" />
                     </a>
-                  </article>
-                ))}
+                  ))}
+                </footer>
               </div>
+
               {!selectedRegion.plateTrainingEligible ? (
                 <div className="training-exclusion" role="note">
                   此地代码仅作地图参考，不进入车牌记忆题。
                 </div>
               ) : null}
-              {selectedRegion.note ? <p className="region-note"><Icon name="info" />{selectedRegion.note}</p> : null}
+
+              {selectedRegion.note ? (
+                <p className="region-note"><Icon name="info" />{selectedRegion.note}</p>
+              ) : null}
             </>
           ) : null}
           <div className="data-scope-note">

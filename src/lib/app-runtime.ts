@@ -1,4 +1,5 @@
 import type { PracticeMode, ProgressSettings, StudyLevel } from '../data/types'
+import { AVAILABLE_LEVELS, LEVEL_MODES } from '../data/ui'
 
 export interface TaskClock {
   startedAt: number
@@ -62,12 +63,14 @@ export function resolveStudySettings(
   nextMode: PracticeMode,
   nextProvinceId: string,
 ): ProgressSettings | null {
+  // 切换层级时若目标模式在该层级不可用（如省级没有车牌题），
+  // 退回到该层级的第一个可用模式，而不是留下非法组合。
+  const allowed = LEVEL_MODES[nextLevel]
+  const normalizedMode = allowed.includes(nextMode) ? nextMode : allowed[0]
+
   const normalized: ProgressSettings = {
     level: nextLevel,
-    mode:
-      nextLevel === 'province' && nextMode !== 'map-city' && nextMode !== 'shape-name'
-        ? 'map-city'
-        : nextMode,
+    mode: normalizedMode,
     selectedProvinceId: nextProvinceId,
   }
 
@@ -76,4 +79,19 @@ export function resolveStudySettings(
     normalized.selectedProvinceId === current.selectedProvinceId
     ? null
     : normalized
+}
+
+/**
+ * 把可能过时的进度设置收敛到当前可用范围。
+ *
+ * 层级与题型都会随版本扩充。旧进度里保存的组合在新版本可能已不可用
+ * （例如县级数据尚未采集时保存了县级设置），此时要回退到合法组合，
+ * 而不是让界面进入一个训练不出题的状态。
+ */
+export function normalizeStudySettings(settings: ProgressSettings): ProgressSettings {
+  const level = AVAILABLE_LEVELS.includes(settings.level) ? settings.level : 'province'
+  const allowed = LEVEL_MODES[level]
+  const mode = allowed.includes(settings.mode) ? settings.mode : allowed[0]
+  if (level === settings.level && mode === settings.mode) return settings
+  return { ...settings, level, mode }
 }

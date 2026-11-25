@@ -6,8 +6,7 @@ import { QuestionPanel } from './components/QuestionPanel'
 import { StudyControls } from './components/StudyControls'
 import {
   getItem,
-  itemsForProvince,
-  provinceItems,
+  itemsForLevel,
   provincesById,
 } from './data/catalog'
 import { MODE_LABELS, type AppView } from './data/ui'
@@ -38,6 +37,7 @@ import {
   type ImportPreview,
 } from './lib/progress'
 import { buildQuestion } from './lib/questions'
+import { matchesAccepted } from './lib/dictation'
 import { AtlasView } from './views/AtlasView'
 import { MistakesView } from './views/MistakesView'
 import { ProgressView } from './views/ProgressView'
@@ -49,10 +49,14 @@ interface ActiveSession extends SessionPlan {
 const PLATE_MODES = new Set<PracticeMode>(['city-plate', 'plate-city', 'triple'])
 
 function eligibleItems(level: StudyLevel, provinceId: string, mode: PracticeMode): StudyItem[] {
-  const items = level === 'province' ? provinceItems : itemsForProvince(provinceId)
-  return level === 'prefecture' && PLATE_MODES.has(mode)
-    ? items.filter((item) => item.plateTrainingEligible !== false)
-    : items
+  const items = itemsForLevel(level)
+  const scoped = level === 'province'
+    ? items
+    : items.filter((item) => item.provinceId === provinceId)
+  // 车牌题只对有车牌且未被排除的单元开放。
+  return PLATE_MODES.has(mode)
+    ? scoped.filter((item) => item.plateTrainingEligible !== false && !!item.primaryPlate)
+    : scoped
 }
 
 function createSession(
@@ -261,13 +265,21 @@ export function App() {
   }
 
   const handleLevelChange = (nextLevel: StudyLevel) => {
-    const nextMode: PracticeMode = nextLevel === 'province' ? 'map-city' : 'city-plate'
+    // 切层级时回到该层级的首选模式：省级练位置，地级练车牌，县级练纵深。
+    const nextMode: PracticeMode = nextLevel === 'prefecture'
+      ? 'city-plate'
+      : nextLevel === 'county'
+        ? 'map-city'
+        : 'map-city'
     applyStudySettings(nextLevel, nextMode, selectedProvinceId)
   }
 
   const handleAnswer = (value: string) => {
     if (!question || answerCorrect !== null) return
-    const correct = value === question.answer
+    // 输入题用拼音模糊匹配判定，其余为精确匹配。
+    const correct = question.kind === 'input'
+      ? matchesAccepted(value, question.acceptedAnswers ?? [question.answer])
+      : value === question.answer
     setSelectedValue(value)
     setAnswerCorrect(correct)
     if (!correct) setTripleHadError(true)
@@ -439,11 +451,11 @@ export function App() {
     <main className="training-view">
       <section className="training-heading">
         <div>
-          <h1>把城市，钉在地图上</h1>
+          <h1>{level === 'province' ? '把省份钉在地图上' : '把城市钉在地图上'}</h1>
           <p>
             {level === 'province'
-              ? '今天从全国骨架开始，先看清省与省之间的相对位置'
-              : `今天从${provincesById.get(selectedProvinceId)?.name ?? '当前省份'}开始，完成 ${session.newCount} 个新单元和 ${session.reviewCount} 个到期复习`}
+              ? `今天 ${session.reviewCount} 题到期复习，${session.newCount} 个新省级单位`
+              : `${provincesById.get(selectedProvinceId)?.name ?? '当前省份'} · ${session.reviewCount} 题到期复习，${session.newCount} 个新地级单位`}
           </p>
         </div>
         <StudyControls

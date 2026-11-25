@@ -110,10 +110,22 @@ export function ProgressView({
       </header>
 
       <section className="progress-summary" aria-label="学习总览">
-        <div><span>地级覆盖</span><strong>{stats.coveredIds.size}</strong><small>/ 333</small></div>
-        <div><span>跨日掌握</span><strong>{stats.masteredIds.size}</strong><small>个单位</small></div>
-        <div><span>近30题正确率</span><strong>{Math.round(stats.recentAccuracy * 100)}</strong><small>%</small></div>
-        <div><span>中位反应</span><strong>{(stats.medianResponseMs / 1000).toFixed(1)}</strong><small>秒</small></div>
+        <div>
+          <span>地级覆盖</span>
+          <strong>{stats.coveredIds.size}<small> / 333</small></strong>
+        </div>
+        <div>
+          <span>跨日掌握</span>
+          <strong>{stats.masteredIds.size}<small> 个单位</small></strong>
+        </div>
+        <div>
+          <span>近30题正确率</span>
+          <strong>{Math.round(stats.recentAccuracy * 100)}<small> %</small></strong>
+        </div>
+        <div>
+          <span>中位反应</span>
+          <strong>{(stats.medianResponseMs / 1000).toFixed(1)}<small> 秒</small></strong>
+        </div>
       </section>
 
       <section className="today-line">
@@ -145,13 +157,25 @@ export function ProgressView({
                   : '需处理'}
           </span>
         </header>
-        <dl>
-          <div><dt>保存状态</dt><dd>{storageHealth.label}</dd></div>
-          <div><dt>最后保存</dt><dd>{storageHealth.lastSavedAt ? new Date(storageHealth.lastSavedAt).toLocaleTimeString('zh-CN') : '本次尚未写入'}</dd></div>
-          <div><dt>待写操作</dt><dd>{storageHealth.pendingWrites} 条</dd></div>
-          <div><dt>自动备份</dt><dd>{vaultOverview ? `${vaultOverview.backupCount} 份` : storageHealth.hasBackup ? '可用' : '尚未生成'}</dd></div>
-          <div><dt>数据版本</dt><dd>{progress.datasetVersion}</dd></div>
+
+        <dl className="data-health__facts">
+          <div>
+            <dt>保存状态</dt>
+            <dd>{storageHealth.label}</dd>
+          </div>
+          <div>
+            <dt>最后保存</dt>
+            <dd>{storageHealth.lastSavedAt ? new Date(storageHealth.lastSavedAt).toLocaleTimeString('zh-CN') : '本次尚未写入'}</dd>
+          </div>
+          <div>
+            <dt>自动备份</dt>
+            <dd>{vaultOverview ? `${vaultOverview.backupCount} 份` : storageHealth.hasBackup ? '可用' : '尚未生成'}</dd>
+          </div>
         </dl>
+
+        {storageHealth.pendingWrites > 0 ? (
+          <p className="data-health__pending">{storageHealth.pendingWrites} 条操作待写入电脑文件</p>
+        ) : null}
         <div className="data-health__actions">
           <button type="button" onClick={onExport}><Icon name="upload" />导出进度</button>
           <button type="button" onClick={onImport}><Icon name="download" />导入并预览</button>
@@ -166,6 +190,8 @@ export function ProgressView({
             </>
           ) : null}
         </div>
+
+        <p className="data-health__version">数据版本 {progress.datasetVersion}</p>
       </section>
 
       {vaultOverview && storageHealth.mode === 'computer' ? (

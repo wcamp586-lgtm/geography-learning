@@ -13,9 +13,10 @@
     "test:vault": "node scripts/test-local-vault.mjs",
     "test:cross-browser": "node scripts/test-cross-browser.mjs",
     "test:file-protocol": "node scripts/verify-file-protocol.mjs",
+    "test:modes": "node scripts/verify-modes.mjs",
     "lint": "eslint . --max-warnings 0",
     "check:data": "node scripts/check-data.mjs",
-    "verify": "npm run check:data && npm test && npm run lint && npm run build && npm run test:file-protocol",
+    "verify": "npm run check:data && npm test && npm run lint && npm run build && npm run test:file-protocol && npm run test:modes",
     "release": "node scripts/release-local.mjs",
     "install:local": "node scripts/install-local.mjs",
     "install:local:shortcut": "node scripts/install-local.mjs --create-shortcut",
@@ -26,6 +27,7 @@
   "dependencies": {
     "cn-atlas": "^0.1.2",
     "d3-geo": "^3.1.1",
+    "pinyin-pro": "^3.29.5",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "topojson-client": "^3.1.0"

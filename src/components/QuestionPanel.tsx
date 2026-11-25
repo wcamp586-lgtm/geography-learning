@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import type { Question } from '../lib/questions'
+import { DictationInput } from './DictationInput'
 import { Icon } from './Icon'
+import { MemoryCard } from './MemoryCard'
 
 interface QuestionPanelProps {
   question: Question
@@ -49,6 +51,9 @@ export function QuestionPanel({
         return
       }
 
+      // 输入题由输入框自己处理回车与数字键，这里不抢。
+      if (question.kind === 'input') return
+
       const optionIndex = Number(event.key) - 1
       const option = question.options[optionIndex]
       if (!answered && optionIndex >= 0 && optionIndex < 4 && option) {
@@ -59,7 +64,7 @@ export function QuestionPanel({
 
     window.addEventListener('keydown', handleShortcut)
     return () => window.removeEventListener('keydown', handleShortcut)
-  }, [answered, onAnswer, onContinue, question.options])
+  }, [answered, onAnswer, onContinue, question.kind, question.options])
 
   return (
     <aside className="question-panel">
@@ -80,7 +85,14 @@ export function QuestionPanel({
         <h2>{question.title}</h2>
         <p className="question-prompt" id="current-question-prompt">{question.prompt}</p>
 
-        {question.options.length ? (
+        {question.kind === 'input' ? (
+          <DictationInput
+            acceptedAnswers={question.acceptedAnswers ?? [question.answer]}
+            answered={answered}
+            correct={correct}
+            onAnswer={onAnswer}
+          />
+        ) : question.kind === 'choice' ? (
           <div className="answer-block">
             <p className="answer-shortcut-hint" aria-hidden="true">按数字键 1—4 作答</p>
             <div className="answer-list" role="group" aria-label="答案选项">
@@ -136,7 +148,11 @@ export function QuestionPanel({
             aria-live="polite"
             aria-atomic="true"
           >
-            <strong>{correct ? '答对了' : `正确答案：${question.answer === question.targetId ? question.title : question.answer}`}</strong>
+            <strong>
+              {question.kind === 'input'
+                ? (correct ? '答对了' : `正确答案：${question.answer}`)
+                : (correct ? '答对了' : `正确答案：${question.answer === question.targetId ? question.title : question.answer}`)}
+            </strong>
             <button type="button" onClick={onContinue} autoFocus aria-keyshortcuts="Enter">
               {question.stepLabel ? '下一环' : '下一题'}
               <Icon name="chevron" />
@@ -144,12 +160,7 @@ export function QuestionPanel({
           </div>
         ) : null}
 
-        {question.note ? (
-          <div className="question-note">
-            <Icon name="info" />
-            <span>{question.note}</span>
-          </div>
-        ) : null}
+        <MemoryCard content={question.content} name={question.title} fallbackNote={question.note} />
       </div>
     </aside>
   )

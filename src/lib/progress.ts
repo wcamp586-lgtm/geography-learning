@@ -10,6 +10,7 @@ import type {
   StudyLevel,
   TaskReason,
 } from '../data/types'
+import { normalizeStudySettings } from './app-runtime'
 
 export const APP_VERSION = '1.2.0'
 export const DATASET_VERSION = '2026-08-08.1'
@@ -28,8 +29,10 @@ const PRACTICE_MODES = new Set<PracticeMode>([
   'city-plate',
   'plate-city',
   'triple',
+  'neighbor-recall',
+  'dictation',
 ])
-const STUDY_LEVELS = new Set<StudyLevel>(['province', 'prefecture'])
+const STUDY_LEVELS = new Set<StudyLevel>(['province', 'prefecture', 'county'])
 const TASK_REASONS = new Set<TaskReason>(['new', 'due', 'relearn', 'manual'])
 const REVISED_PLATE_ITEM_IDS = new Set([
   '230100',
@@ -211,7 +214,7 @@ export function isAppProgress(value: unknown): value is AppProgress {
   if (!STUDY_LEVELS.has(level) || !PRACTICE_MODES.has(mode) || typeof provinceId !== 'string') return false
   if (!provincesById.has(provinceId)) return false
   if (level === 'province' && mode !== 'map-city' && mode !== 'shape-name') return false
-  if (level === 'prefecture' && !prefectureProvinceIds.includes(provinceId)) return false
+  if (level !== 'province' && !prefectureProvinceIds.includes(provinceId)) return false
 
   const cards = value.cards as Record<string, CardProgress>
   const daily = value.daily as AppProgress['daily']
@@ -301,6 +304,20 @@ function refreshProgressMetadata(progress: AppProgress): AppProgress {
   }
 }
 
+/**
+ * 把进度里的学习范围收敛到当前可用组合。
+ *
+ * 层级与题型会随版本扩充，旧进度保存的组合在新版本可能已不可用
+ * （例如县级数据尚未采集时保存了县级设置）。此时只调整设置，
+ * 卡片与历史记录一律保留——那是用户的学习痕迹，不能因为
+ * 选项变了就丢掉。
+ */
+function normalizeProgressSettings(progress: AppProgress): AppProgress {
+  const settings = normalizeStudySettings(progress.settings)
+  if (settings === progress.settings) return progress
+  return { ...progress, settings }
+}
+
 export function parseProgressText(text: string): AppProgress {
   if (new Blob([text]).size > MAX_IMPORT_BYTES) throw new Error('进度文件超过2 MB，已拒绝导入。')
   let parsed: unknown
@@ -311,7 +328,7 @@ export function parseProgressText(text: string): AppProgress {
   }
   if (looksLikeLegacyProgress(parsed)) return migrateLegacyProgress(parsed)
   if (!isAppProgress(parsed)) throw new Error('进度文件结构或数据不变量不合法。')
-  const refreshed = refreshProgressMetadata(parsed)
+  const refreshed = normalizeProgressSettings(refreshProgressMetadata(parsed))
   if (!isAppProgress(refreshed)) throw new Error('进度文件升级失败。')
   return refreshed
 }

@@ -30,6 +30,10 @@ export interface Region {
   verifiedAt: string | null
   confidence: PlateConfidence
   plateTrainingEligible: boolean
+  /** 邻接的同级单位 id，由拓扑精确计算，不手写。 */
+  neighbors?: string[]
+  /** 该单位承载的内容，见 Content。 */
+  content?: Content
 }
 
 export interface Province {
@@ -55,9 +59,11 @@ export interface RegionData {
   provinces: Province[]
   regions: Region[]
   specialRegions: SpecialRegion[]
+  /** 县级条目。阶段 1 采集后填充。 */
+  counties?: StudyItem[]
 }
 
-export type StudyLevel = 'province' | 'prefecture'
+export type StudyLevel = 'province' | 'prefecture' | 'county'
 
 export type PracticeMode =
   | 'map-city'
@@ -65,6 +71,17 @@ export type PracticeMode =
   | 'city-plate'
   | 'plate-city'
   | 'triple'
+  | 'neighbor-recall'
+  | 'dictation'
+
+/**
+ * 题目形态。
+ *
+ * 选择题与地图题是「从给定选项里挑」，输入题是「凭记忆写出」——
+ * 后者才是真正的主动回忆。四选一即使蒙对也会被记成答对，
+ * 因此输入题是记忆效率上的质变，不是同一题型的另一种画法。
+ */
+export type QuestionKind = 'choice' | 'map' | 'input'
 
 export interface StudyItem {
   id: string
@@ -80,6 +97,40 @@ export interface StudyItem {
   confidence?: Region['confidence']
   plateAssignments?: PlateAssignment[]
   plateTrainingEligible?: boolean
+  /** 邻接的同级单位 id，由拓扑精确计算，不手写。 */
+  neighbors?: string[]
+  /** 该单位承载的内容，见 Content。 */
+  content?: Content
+}
+
+/**
+ * 一个行政单位的内容。
+ *
+ * 事实性字段（etymology、landmarks）必须有来源才可标为已核验；
+ * 找不到可靠来源时 status 保持 pending，界面上与已核内容区分显示，
+ * 不把未经核验的结论表述为定论。
+ */
+export type ContentStatus = 'verified' | 'pending' | 'draft'
+
+export interface ContentSource {
+  url: string
+  note: string
+}
+
+export interface Content {
+  /** 性格：在区域中的角色与气质 */
+  character?: string
+  /** 名称由来 */
+  etymology?: string
+  /** 地标：可视觉化的记忆锚 */
+  landmarks?: string[]
+  /** 记忆锚点：与方位、邻接结合 */
+  anchors?: string[]
+  /** 易混对象 */
+  confusables?: string[]
+  sources: ContentSource[]
+  verifiedAt: string | null
+  status: ContentStatus
 }
 
 export interface CardProgress {

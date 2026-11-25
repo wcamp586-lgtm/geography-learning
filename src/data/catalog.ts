@@ -1,5 +1,5 @@
 import generated from './regions.generated.json'
-import type { Province, Region, RegionData, StudyItem } from './types'
+import type { Province, Region, RegionData, StudyItem, StudyLevel } from './types'
 
 export const regionData = generated as RegionData
 export const provinces = regionData.provinces
@@ -31,18 +31,38 @@ export const prefectureItems: StudyItem[] = regions.map((region) => ({
   verifiedAt: region.verifiedAt,
   confidence: region.confidence,
   plateTrainingEligible: region.plateTrainingEligible,
+  neighbors: region.neighbors,
+  content: region.content,
 }))
 
 export const prefectureProvinceIds = Array.from(
   new Set(regions.map((region) => region.provinceId)),
 ).sort()
 
+/**
+ * 县级条目。
+ *
+ * 阶段 1 采集县级几何时填充；此前数据集里没有县级字段，
+ * 因此保持为空数组，界面不会因为空数据报错。
+ */
+export const countyItems: StudyItem[] = Array.isArray(
+  (regionData as unknown as { counties?: StudyItem[] }).counties,
+)
+  ? (regionData as unknown as { counties: StudyItem[] }).counties
+  : []
+
 export function itemsForProvince(provinceId: string): StudyItem[] {
   return prefectureItems.filter((item) => item.provinceId === provinceId)
 }
 
-export function getItem(level: 'province' | 'prefecture', id: string): StudyItem | undefined {
-  return (level === 'province' ? provinceItems : prefectureItems).find((item) => item.id === id)
+export function itemsForLevel(level: StudyLevel): StudyItem[] {
+  if (level === 'province') return provinceItems
+  if (level === 'county') return countyItems
+  return prefectureItems
+}
+
+export function getItem(level: StudyLevel, id: string): StudyItem | undefined {
+  return itemsForLevel(level).find((item) => item.id === id)
 }
 
 export function getProvince(id: string): Province | undefined {
