@@ -1,0 +1,585 @@
+{
+  "generatedAt": "2026-11-26T12:14:53.760Z",
+  "mode": "http+browser",
+  "candidateCount": 63,
+  "accessible": [
+    "济南市",
+    "青岛市",
+    "淄博市",
+    "枣庄市",
+    "东营市",
+    "烟台市",
+    "潍坊市",
+    "济宁市",
+    "泰安市",
+    "威海市",
+    "日照市",
+    "临沂市",
+    "德州市",
+    "聊城市",
+    "滨州市",
+    "菏泽市",
+    "371082",
+    "福建省",
+    "厦门市",
+    "莆田市",
+    "三明市",
+    "泉州市",
+    "漳州市",
+    "南平市",
+    "龙岩市",
+    "宁德市"
+  ],
+  "needsHttpFallback": [
+    "福州市"
+  ],
+  "needsAlternative": [],
+  "timeout": [],
+  "details": {
+    "371082": {
+      "url": "https://www.weihai.gov.cn/col/col59989",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 168,
+      "contentLength": 10877,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3786,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://mzj.weihai.gov.cn/art/2016/5/27/art_53830_1604036.html",
+        "https://www.weihai.gov.cn/col/col59989"
+      ],
+      "error": null
+    },
+    "济南市": {
+      "url": "https://www.jinan.gov.cn/col/col52/art/2026/art_f932d238ca3a430db2f26d9ca624f615.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 131,
+      "contentLength": 12364,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2316,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.jinan.gov.cn/col/col129/index.html",
+        "https://www.jinan.gov.cn/col24698/art/2025/art_24698_1685055.html",
+        "https://www.jinan.gov.cn/col/col52/art/2026/art_f932d238ca3a430db2f26d9ca624f615.html"
+      ],
+      "error": null
+    },
+    "青岛市": {
+      "url": "https://www.qingdao.gov.cn/yfqd/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 822,
+      "contentLength": 195779,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2028,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.qingdao.gov.cn/yfqd/",
+        "https://www.qingdao.gov.cn/yfqd/qdgk/lsyg/202009/t20200903_64.shtml"
+      ],
+      "error": null
+    },
+    "淄博市": {
+      "url": "https://wh.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13060_n_1605682609.0203/doc_69a29b131aa498f7fce04a38.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 480,
+      "contentLength": 22602,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1883,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.zibo.gov.cn/col/col18386/index.html",
+        "https://wh.zibo.gov.cn/gongkai/channel_c_5f9fa491ab327f36e4c13060_n_1605682609.0203/doc_69a29b131aa498f7fce04a38.html"
+      ],
+      "error": null
+    },
+    "枣庄市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00932/202204/4f2298cd-af0a-4545-a9b4-356a21795803.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 728,
+      "contentLength": 22425,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 4985,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00932/202204/4cfec6b0-772d-43de-9a1d-26b1baaca929.shtml",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00932/202204/4f2298cd-af0a-4545-a9b4-356a21795803.shtml"
+      ],
+      "error": null
+    },
+    "东营市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00934/202204/ae5ca9d7-342b-4af5-9131-f6cfb3831e50.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 469,
+      "contentLength": 19835,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2816,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00934/202204/ae5ca9d7-342b-4af5-9131-f6cfb3831e50.shtml",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00934/202204/4cff8ea9-cc47-457a-9d94-10bfa546ee0c.shtml"
+      ],
+      "error": null
+    },
+    "烟台市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00936/202204/58d83b2f-0071-441e-8678-aa9eb993da27.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 170,
+      "contentLength": 19477,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2543,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.yantai.gov.cn/col/col11751/index.html",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00936/202204/58d83b2f-0071-441e-8678-aa9eb993da27.shtml"
+      ],
+      "error": null
+    },
+    "潍坊市": {
+      "url": "https://www.weifang.gov.cn/162/55329/1306407048.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 3461,
+      "contentLength": 44842,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3819,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00938/202204/f58c1c67-942d-45f0-b952-ab6dcbb795ae.shtml",
+        "https://www.weifang.gov.cn/162/55329/1306407048.html"
+      ],
+      "error": null
+    },
+    "济宁市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00940/202204/b7e93aca-ccf4-4390-9072-4e6887251ba9.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 53,
+      "contentLength": 20129,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3042,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00940/202204/b7e93aca-ccf4-4390-9072-4e6887251ba9.shtml",
+        "https://www.jining.gov.cn/col/col108422/index.html"
+      ],
+      "error": null
+    },
+    "泰安市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00942/202204/b702b2df-4100-4874-9d36-7c9d161c3580.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 40,
+      "contentLength": 18541,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1687,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00942/202204/b702b2df-4100-4874-9d36-7c9d161c3580.shtml"
+      ],
+      "error": null
+    },
+    "威海市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00944/202204/b9a7ac48-c432-4389-bc17-7336ca15181e.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 42,
+      "contentLength": 20951,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3832,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.weihai.gov.cn/col/col58856/index.html",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00944/202204/b9a7ac48-c432-4389-bc17-7336ca15181e.shtml"
+      ],
+      "error": null
+    },
+    "日照市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00946/202204/1354737c-57b7-4a0c-bd48-38e8eab0a0db.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 44,
+      "contentLength": 20216,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2949,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00946/202204/1354737c-57b7-4a0c-bd48-38e8eab0a0db.shtml"
+      ],
+      "error": null
+    },
+    "临沂市": {
+      "url": "https://www.linyi.gov.cn/sq/lygk/lsyg1.htm",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 209,
+      "contentLength": 40288,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2467,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.linyi.gov.cn/sq/lygk.htm",
+        "https://www.linyi.gov.cn/sq/lygk/lsyg1.htm",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00954/202204/1a68544d-8195-400f-9ae8-6158435ec806.shtml"
+      ],
+      "error": null
+    },
+    "德州市": {
+      "url": "https://dezhou.gov.cn/n19182539/index.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 250,
+      "contentLength": 35996,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1374,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://dezhou.gov.cn/n19182539/index.html",
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00950/202204/906d1d53-fbbc-4b3f-a745-d59eefa4f494.shtml",
+        "https://www.dezhou.gov.cn/n42860412/n42860896/c54438399/content.html"
+      ],
+      "error": null
+    },
+    "聊城市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00952/202204/dc8cf216-c954-43a8-ae88-0f6c1e210cf9.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 637,
+      "contentLength": 19120,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2070,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00952/202204/dc8cf216-c954-43a8-ae88-0f6c1e210cf9.shtml"
+      ],
+      "error": null
+    },
+    "滨州市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00948/202204/3f56afd4-5dd6-476b-9f31-d8f8b4ed9939.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 585,
+      "contentLength": 20817,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3700,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00948/202204/3f56afd4-5dd6-476b-9f31-d8f8b4ed9939.shtml"
+      ],
+      "error": null
+    },
+    "菏泽市": {
+      "url": "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00956/202204/a60cd9fc-d5f3-484a-838d-615fed5e7f4f.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 532,
+      "contentLength": 20451,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 3420,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sdzx.gov.cn/sdszxwsg/articles/ch00956/202204/a60cd9fc-d5f3-484a-838d-615fed5e7f4f.shtml"
+      ],
+      "error": null
+    },
+    "福建省": {
+      "url": "https://fujian.gov.cn/zjfj",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 487,
+      "contentLength": 1546304,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2367,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://fujian.gov.cn/zjfj",
+        "https://tjj.fujian.gov.cn/tongjinianjian/dz07/html/0100c.htm",
+        "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/wvjj/202308/t20230827_6239055.htm"
+      ],
+      "error": null
+    },
+    "福州市": {
+      "url": "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201007/t20100722_129345.htm",
+      "status": 200,
+      "protocol": "http",
+      "responseTime": 4247,
+      "contentLength": 117935,
+      "httpOk": true,
+      "httpOnly": true,
+      "render": null,
+      "allUrls": [
+        "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/200802/t20080201_129330.htm",
+        "https://www.fuzhou.gov.cn/zgfzzt/zjrc/mdfc/lswh/201007/t20100722_129345.htm"
+      ],
+      "error": null
+    },
+    "厦门市": {
+      "url": "https://www.xm.gov.cn/zjxm/ldfq/msgj/201111/t20111123_439462.htm",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 64,
+      "contentLength": 147451,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1682,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.xm.gov.cn/zjxm/jzyg/202212/t20221213_2709414.htm",
+        "https://www.xm.gov.cn/zjxm/zrdl/202212/t20221213_2709390.htm",
+        "https://www.xm.gov.cn/zjxm/ldfq/msgj/201111/t20111123_439452.htm",
+        "https://www.xm.gov.cn/zjxm/ldfq/msgj/201111/t20111123_439462.htm"
+      ],
+      "error": null
+    },
+    "莆田市": {
+      "url": "https://www.putian.gov.cn/zjpt/qhgk/201507/t20150731_198961.htm",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 229,
+      "contentLength": 45697,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1003,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.putian.gov.cn/zjpt/qhgk/201507/t20150731_198961.htm",
+        "https://pt.fjdsfzw.org.cn/2021-03-02/content_101368.html",
+        "https://pt.fjdsfzw.org.cn/2021-03-02/content_101372.html"
+      ],
+      "error": null
+    },
+    "三明市": {
+      "url": "https://www.sm.gov.cn/zw/ztzl/xxwltjg/zs_38163/202402/t20240229_2004822.htm",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 283,
+      "contentLength": 57018,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 6489,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.sm.gov.cn/sq/sqgk/zrhj/202310/t20231020_1967184.htm",
+        "https://www.sm.gov.cn/zw/ztzl/xxwltjg/zs_38163/202402/t20240229_2004822.htm",
+        "https://www.sm.gov.cn/sq/sqgk/jzygyqh/jzyg/201607/t20160722_349568.htm"
+      ],
+      "error": null
+    },
+    "泉州市": {
+      "url": "https://www.quanzhou.gov.cn/zfb/zjqz/qzgk/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 110,
+      "contentLength": 47500,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2780,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.quanzhou.gov.cn/zfb/zjqz/qzgk/",
+        "https://www.quanzhou.gov.cn/zfb/zjqz/zrzy/"
+      ],
+      "error": null
+    },
+    "漳州市": {
+      "url": "https://zz.fjdsfzw.org.cn/2017-06-07/content_90720.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 141,
+      "contentLength": 25042,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 10465,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://zz.fjdsfzw.org.cn/2020-09-23/content_96314.html",
+        "https://zz.fjdsfzw.org.cn/2021-04-12/content_103088.html",
+        "https://zz.fjdsfzw.org.cn/2017-06-06/content_90658.html",
+        "https://zz.fjdsfzw.org.cn/2017-06-07/content_90720.html",
+        "https://zz.fjdsfzw.org.cn/2017-06-07/content_90721.html",
+        "https://zz.fjdsfzw.org.cn/2017-06-07/content_90722.html"
+      ],
+      "error": null
+    },
+    "南平市": {
+      "url": "https://www.np.gov.cn/cms/html/npszf/2026-03-09/869606221.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 408,
+      "contentLength": 32350,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 2022,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.np.gov.cn/cms/html/npszf/2026-03-09/869606221.html",
+        "https://www.np.gov.cn/cms/html/npszf/2025-06-20/1319709959.html",
+        "https://www.np.gov.cn/cms/html/npszf/2023-12-01/95731970.html"
+      ],
+      "error": null
+    },
+    "龙岩市": {
+      "url": "https://www.longyan.gov.cn/sqk/lygk/zrhj/201809/t20180920_1380306.htm",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 1542,
+      "contentLength": 47791,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 1830,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.longyan.gov.cn/sqk/lygk/sqgk/201809/t20180920_1380265.htm",
+        "https://www.longyan.gov.cn/sqk/lygk/lsyg/",
+        "https://www.longyan.gov.cn/sqk/lygk/zrhj/201809/t20180920_1380306.htm"
+      ],
+      "error": null
+    },
+    "宁德市": {
+      "url": "https://wlj.ningde.gov.cn/ztzl/ndwl/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 333,
+      "contentLength": 327574,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": {
+        "status": 200,
+        "chars": 59561,
+        "blocked": false,
+        "ok": true
+      },
+      "allUrls": [
+        "https://www.ningde.gov.cn/zjnd/ndgk/",
+        "https://wlj.ningde.gov.cn/ztzl/ndwl/"
+      ],
+      "error": null
+    }
+  },
+  "falsePositives": []
+}

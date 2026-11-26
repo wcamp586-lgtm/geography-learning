@@ -1,0 +1,600 @@
+{
+  "generatedAt": "2026-11-26T12:08:15.319Z",
+  "mode": "http",
+  "candidateCount": 39,
+  "accessible": [
+    "石家庄市",
+    "承德市",
+    "张家口市",
+    "秦皇岛市",
+    "廊坊市",
+    "保定市",
+    "沧州市",
+    "邯郸市",
+    "太原市",
+    "大同市",
+    "阳泉市",
+    "长治市",
+    "晋城市",
+    "晋中市",
+    "运城市",
+    "忻州市",
+    "吕梁市",
+    "郑州市",
+    "开封市",
+    "洛阳市",
+    "平顶山市",
+    "安阳市",
+    "鹤壁市",
+    "新乡市",
+    "焦作市",
+    "濮阳市",
+    "许昌市",
+    "漯河市",
+    "三门峡市",
+    "南阳市",
+    "商丘市",
+    "信阳市",
+    "周口市",
+    "驻马店市"
+  ],
+  "needsHttpFallback": [
+    "衡水市",
+    "邢台市",
+    "朔州市",
+    "临汾市"
+  ],
+  "needsAlternative": [
+    "唐山市"
+  ],
+  "timeout": [],
+  "details": {
+    "石家庄市": {
+      "url": "https://www.sjz.gov.cn/zfxxgk/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 1574,
+      "contentLength": 41233,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.sjz.gov.cn/zfxxgk/"
+      ],
+      "error": null
+    },
+    "承德市": {
+      "url": "https://www.chengde.gov.cn/col/col9897/index.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 286,
+      "contentLength": 30288,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.chengde.gov.cn/col/col9897/index.html"
+      ],
+      "error": null
+    },
+    "张家口市": {
+      "url": "https://www.zjk.gov.cn/__sys_block__/zwxxgk.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 506,
+      "contentLength": 63532,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.zjk.gov.cn/__sys_block__/zwxxgk.html"
+      ],
+      "error": null
+    },
+    "秦皇岛市": {
+      "url": "https://www.qhd.gov.cn/index/zwgk/zfxx_gknr.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 1195,
+      "contentLength": 65673,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.qhd.gov.cn/index/zwgk/zfxx_gknr.html"
+      ],
+      "error": null
+    },
+    "唐山市": {
+      "url": "https://www.tangshan.gov.cn/columns/zhuzhan/ts_zwgk/index.html",
+      "status": 0,
+      "protocol": null,
+      "responseTime": null,
+      "contentLength": 0,
+      "httpOk": false,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.tangshan.gov.cn/columns/zhuzhan/ts_zwgk/index.html"
+      ],
+      "error": "unknown"
+    },
+    "廊坊市": {
+      "url": "http://zfxxgk.lf.gov.cn/GKZN/Index?deptId=39501",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 866,
+      "contentLength": 24716,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://zfxxgk.lf.gov.cn/GKZN/Index?deptId=39501"
+      ],
+      "error": null
+    },
+    "保定市": {
+      "url": "https://www.baoding.gov.cn/zwgkbmlist-888888035-55854.html",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 760,
+      "contentLength": 19103,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.baoding.gov.cn/zwgkbmlist-888888035-55854.html"
+      ],
+      "error": null
+    },
+    "沧州市": {
+      "url": "https://www.cangzhou.gov.cn/cangzhou/c100534/infoopen_index2.shtml",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 580,
+      "contentLength": 26644,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.cangzhou.gov.cn/cangzhou/c100534/infoopen_index2.shtml"
+      ],
+      "error": null
+    },
+    "衡水市": {
+      "url": "http://xxgk.hengshui.gov.cn/",
+      "status": 200,
+      "protocol": "http",
+      "responseTime": 149,
+      "contentLength": 17409,
+      "httpOk": true,
+      "httpOnly": true,
+      "render": null,
+      "allUrls": [
+        "http://xxgk.hengshui.gov.cn/"
+      ],
+      "error": null
+    },
+    "邢台市": {
+      "url": "http://www.xingtai.gov.cn/zwgk/",
+      "status": 200,
+      "protocol": "http",
+      "responseTime": 222,
+      "contentLength": 38664,
+      "httpOk": true,
+      "httpOnly": true,
+      "render": null,
+      "allUrls": [
+        "http://www.xingtai.gov.cn/zwgk/"
+      ],
+      "error": null
+    },
+    "邯郸市": {
+      "url": "https://www.hd.gov.cn/hdzfxxgk/zfxxgkzn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 246,
+      "contentLength": 25159,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.hd.gov.cn/hdzfxxgk/zfxxgkzn/"
+      ],
+      "error": null
+    },
+    "太原市": {
+      "url": "http://www.taiyuan.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 314,
+      "contentLength": 40188,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.taiyuan.gov.cn/"
+      ],
+      "error": null
+    },
+    "大同市": {
+      "url": "http://www.dt.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 396,
+      "contentLength": 135271,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.dt.gov.cn/"
+      ],
+      "error": null
+    },
+    "阳泉市": {
+      "url": "http://www.yq.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 391,
+      "contentLength": 105987,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.yq.gov.cn/"
+      ],
+      "error": null
+    },
+    "长治市": {
+      "url": "http://www.changzhi.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 598,
+      "contentLength": 171199,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.changzhi.gov.cn/"
+      ],
+      "error": null
+    },
+    "晋城市": {
+      "url": "http://www.jcgov.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 334,
+      "contentLength": 232735,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.jcgov.gov.cn/"
+      ],
+      "error": null
+    },
+    "朔州市": {
+      "url": "http://www.shuozhou.gov.cn/",
+      "status": 200,
+      "protocol": "http",
+      "responseTime": 161,
+      "contentLength": 131041,
+      "httpOk": true,
+      "httpOnly": true,
+      "render": null,
+      "allUrls": [
+        "http://www.shuozhou.gov.cn/"
+      ],
+      "error": null
+    },
+    "晋中市": {
+      "url": "https://www.sxjz.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 346,
+      "contentLength": 102276,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "https://www.sxjz.gov.cn/"
+      ],
+      "error": null
+    },
+    "运城市": {
+      "url": "http://www.yuncheng.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 4465,
+      "contentLength": 153487,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.yuncheng.gov.cn/"
+      ],
+      "error": null
+    },
+    "忻州市": {
+      "url": "http://www.sxxz.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 689,
+      "contentLength": 96846,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.sxxz.gov.cn/"
+      ],
+      "error": null
+    },
+    "临汾市": {
+      "url": "http://www.linfen.gov.cn/",
+      "status": 200,
+      "protocol": "http",
+      "responseTime": 147,
+      "contentLength": 59386,
+      "httpOk": true,
+      "httpOnly": true,
+      "render": null,
+      "allUrls": [
+        "http://www.linfen.gov.cn/"
+      ],
+      "error": null
+    },
+    "吕梁市": {
+      "url": "http://www.lvliang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 1934,
+      "contentLength": 175201,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.lvliang.gov.cn/"
+      ],
+      "error": null
+    },
+    "郑州市": {
+      "url": "http://www.zhengzhou.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 824,
+      "contentLength": 56676,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.zhengzhou.gov.cn/"
+      ],
+      "error": null
+    },
+    "开封市": {
+      "url": "http://www.kaifeng.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 217,
+      "contentLength": 354833,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.kaifeng.gov.cn/"
+      ],
+      "error": null
+    },
+    "洛阳市": {
+      "url": "http://www.ly.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 198,
+      "contentLength": 55318,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.ly.gov.cn/"
+      ],
+      "error": null
+    },
+    "平顶山市": {
+      "url": "http://www.pds.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 272,
+      "contentLength": 65013,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.pds.gov.cn/"
+      ],
+      "error": null
+    },
+    "安阳市": {
+      "url": "http://www.anyang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 571,
+      "contentLength": 78707,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.anyang.gov.cn/"
+      ],
+      "error": null
+    },
+    "鹤壁市": {
+      "url": "http://www.hebi.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 534,
+      "contentLength": 79503,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.hebi.gov.cn/"
+      ],
+      "error": null
+    },
+    "新乡市": {
+      "url": "http://www.xinxiang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 921,
+      "contentLength": 52587,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.xinxiang.gov.cn/"
+      ],
+      "error": null
+    },
+    "焦作市": {
+      "url": "http://www.jiaozuo.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 197,
+      "contentLength": 51203,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.jiaozuo.gov.cn/"
+      ],
+      "error": null
+    },
+    "濮阳市": {
+      "url": "http://www.puyang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 797,
+      "contentLength": 88525,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.puyang.gov.cn/"
+      ],
+      "error": null
+    },
+    "许昌市": {
+      "url": "http://www.xuchang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 327,
+      "contentLength": 237969,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.xuchang.gov.cn/"
+      ],
+      "error": null
+    },
+    "漯河市": {
+      "url": "http://www.luohe.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 550,
+      "contentLength": 125191,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.luohe.gov.cn/"
+      ],
+      "error": null
+    },
+    "三门峡市": {
+      "url": "http://www.smx.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 341,
+      "contentLength": 86663,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.smx.gov.cn/"
+      ],
+      "error": null
+    },
+    "南阳市": {
+      "url": "http://www.nanyang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 204,
+      "contentLength": 93098,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.nanyang.gov.cn/"
+      ],
+      "error": null
+    },
+    "商丘市": {
+      "url": "http://www.shangqiu.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 756,
+      "contentLength": 243719,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.shangqiu.gov.cn/"
+      ],
+      "error": null
+    },
+    "信阳市": {
+      "url": "http://www.xinyang.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 170,
+      "contentLength": 85534,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.xinyang.gov.cn/"
+      ],
+      "error": null
+    },
+    "周口市": {
+      "url": "http://www.zhoukou.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 574,
+      "contentLength": 61462,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.zhoukou.gov.cn/"
+      ],
+      "error": null
+    },
+    "驻马店市": {
+      "url": "http://www.zhumadian.gov.cn/",
+      "status": 200,
+      "protocol": "https",
+      "responseTime": 670,
+      "contentLength": 156663,
+      "httpOk": true,
+      "httpOnly": false,
+      "render": null,
+      "allUrls": [
+        "http://www.zhumadian.gov.cn/"
+      ],
+      "error": null
+    }
+  },
+  "falsePositives": []
+}
