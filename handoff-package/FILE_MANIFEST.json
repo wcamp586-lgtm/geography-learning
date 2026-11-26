@@ -1,0 +1,396 @@
+{
+  "projectName": "经纬记",
+  "generatedAt": "2026-11-27T00:40:00+08:00",
+  "repositoryRoot": "/Users/fengzhao/WorkBuddy/2026-11-24-15-00-20/geography-memo",
+  "note": "任务书模板里的路径（data/regions.json、data/content.json、data/vehicles.json、scripts/audit-*.mjs）与仓库实际结构不一致，以下按实际文件清单给出，路径均为仓库根的相对路径",
+  "coreFiles": [
+    {
+      "path": "index.html",
+      "size": "905 bytes",
+      "lastModified": "2026-11-24",
+      "description": "Vite 开发入口页（不含应用数据，仅挂载 src/main.tsx）",
+      "status": "当前版本"
+    },
+    {
+      "path": "dist/index.html",
+      "size": "10.2 MB (10,242,132 bytes)",
+      "lastModified": "2026-11-26",
+      "description": "构建产物：单文件离线应用，数据与代码全部内联，file:// 下可完整运行。这是真正的交付物",
+      "status": "当前版本（npm run build 产出，dist/ 已被 .gitignore 忽略）"
+    },
+    {
+      "path": "src/data/regions.generated.json",
+      "size": "1.6 MB (1,702,651 bytes)",
+      "lastModified": "2026-11-26",
+      "description": "行政区划基础数据（34 省 + 333 地级 + 39 特殊区），含 neighbors 邻接、centroid 质心、primaryPlate 车牌",
+      "status": "已完成（由 scripts/build-regions.mjs 生成）"
+    },
+    {
+      "path": "src/data/counties.generated.json",
+      "size": "1.2 MB (1,304,416 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "县级基础数据 2814 条，含县级邻接、跨市邻接、质心",
+      "status": "已完成"
+    },
+    {
+      "path": "src/data/county-geometry.generated.json",
+      "size": "7.1 MB (7,444,955 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "县级几何（GeoJSON 环方向已符合 d3-geo 外环顺时针约定）",
+      "status": "已完成"
+    },
+    {
+      "path": "src/data/content/zhejiang.json",
+      "size": "26.0 KB (26,608 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "浙江内容库：12 条（1 省级 + 11 地级），revision zj-2026-11-25",
+      "status": "已完成，12/12 verified"
+    },
+    {
+      "path": "src/data/content/jiangsu.json",
+      "size": "38.3 KB (39,258 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "江苏内容库：14 条（1 省级 + 13 地级），revision js-2026-11-25",
+      "status": "已完成，14/14 verified"
+    },
+    {
+      "path": "src/data/content/anhui-shanghai.json",
+      "size": "55.7 KB (57,033 bytes)",
+      "lastModified": "2026-11-26",
+      "description": "安徽 + 上海内容库：18 条（安徽 1 省级 + 16 地级，上海 1 直辖市），revision ah-sh-2026-11-26",
+      "status": "已完成，18/18 verified（含返工）"
+    },
+    {
+      "path": "src/data/content/shandong.json",
+      "size": "63.8 KB (65,383 bytes)",
+      "lastModified": "2026-11-26",
+      "description": "山东内容库：17 条（16 地级市 + 县级市荣成市），revision sd-2026-11-26",
+      "status": "已完成，17/17 verified"
+    },
+    {
+      "path": "src/data/content/fujian.json",
+      "size": "42.7 KB (43,766 bytes)",
+      "lastModified": "2026-11-26",
+      "description": "福建内容库：10 条（1 省级 + 9 地级），revision fj-2026-11-26",
+      "status": "已完成，10/10 verified"
+    },
+    {
+      "path": "src/data/plate-codes.csv",
+      "size": "11.3 KB (11,572 bytes)",
+      "lastModified": "2026-11-24",
+      "description": "车牌代码原始表（377 行，含表头），来自 yescallop/areacodes；生成 regions 时已并入 plateAssignments",
+      "status": "95% 待核验（348 个车牌分配中 331 个 newIssueStatus=unknown、318 个 confidence=dataset）"
+    },
+    {
+      "path": "src/data/types.ts",
+      "size": "7.6 KB (7,790 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "内容与区划的 TypeScript 契约（PracticeMode / StudyLevel / Question.kind / Content 结构）",
+      "status": "已定型"
+    },
+    {
+      "path": "src/data/catalog.ts",
+      "size": "2.8 KB (2,870 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "内容目录聚合入口，注册 5 个内容文件",
+      "status": "当前版本"
+    },
+    {
+      "path": "src/App.tsx",
+      "size": "22.9 KB (23,495 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "应用主组件与视图路由",
+      "status": "当前版本"
+    },
+    {
+      "path": "src/styles.css",
+      "size": "57.0 KB (58,333 bytes)",
+      "lastModified": "2026-11-25",
+      "description": "全局样式（4px 网格、.plate-card / .memory-card 等 unslop 改造后的样式）",
+      "status": "当前版本"
+    }
+  ],
+  "scriptFiles": [
+    {
+      "path": "scripts/check-data.mjs",
+      "description": "行政区划数据门禁（数量、邻接、孤立县级、车牌合法性）",
+      "status": "已定型（npm run check:data）"
+    },
+    {
+      "path": "scripts/check-content.mjs",
+      "description": "内容门禁：覆盖率、来源合规（强制 https）、邻接一致性、方位、mentions、长度去重",
+      "status": "已定型（npm run check:content）"
+    },
+    {
+      "path": "scripts/verify-sources.mjs",
+      "description": "用真实浏览器逐句核对每个来源的 keywords 是否真在页面上",
+      "status": "已定型（npm run test:sources）"
+    },
+    {
+      "path": "scripts/verify-content.mjs",
+      "description": "内容运行时校验",
+      "status": "已定型（npm run test:content）"
+    },
+    {
+      "path": "scripts/audit-claims.mjs",
+      "description": "正文断言与 keywords/来源正文的覆盖审计",
+      "status": "已定型（239 断言 / 0 缺口）"
+    },
+    {
+      "path": "scripts/claim-support-map.mjs",
+      "description": "逐句支撑映射（旧批次）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/claim-support-map-batch.mjs",
+      "description": "逐句支撑映射（批次版，支持指定内容文件）",
+      "status": "已定型（159/159 有支撑）"
+    },
+    {
+      "path": "scripts/symmetry-report.mjs",
+      "description": "跨省邻接对称性报告（旧版）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/symmetry-report-batch.mjs",
+      "description": "跨省对称性 + 待回填清单（批次版）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/check-source-accessibility.mjs",
+      "description": "源页可达性前置检查：先 https 后 http、10 秒超时、桌面 UA、并发 5、缓存 JSON；--browser 开关用真实浏览器复核（因 HTTP 200 不等于页面上有正文）",
+      "status": "已定型（任务书列为「待编写」，实际已于 2026-11-26 完成）"
+    },
+    {
+      "path": "scripts/anchor-directions.mjs",
+      "description": "由拓扑算邻接 + 实测方位，用于写锚点时不自以为",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/fetch-urls.mjs",
+      "description": "用本机 Chromium 渲染并缓存来源页正文到 work/source-cache/（支持 --force）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/fetch-source-cache.mjs",
+      "description": "来源缓存抓取（旧版）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/list-links.mjs",
+      "description": "列出某页的链接（锚文本 + href），用于顺着官网栏目找子栏目",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/show-cache.mjs",
+      "description": "打印某来源页的缓存正文（写内容时的取材依据）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/grep-cache.mjs",
+      "description": "在已缓存正文里搜词，确认某句话到底在不在线上",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/check-keywords.mjs",
+      "description": "本地按缓存核关键词，先于联网核验跑，快速定位不匹配",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/probe-candidates.mjs",
+      "description": "候选来源探测",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/build-cn-topology.mjs",
+      "description": "用 topojson-server 构建全国共享弧拓扑并计算邻接",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/fetch-cn-districts.mjs",
+      "description": "从 DataV 采集县级几何（带缓存、重试、预期 404 处理）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/check-county-topology.mjs",
+      "description": "县级拓扑检查",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/verify-county.mjs",
+      "description": "县级数据校验（npm run test:county）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/build-regions.mjs",
+      "description": "生成 regions.generated.json（注意：contentRevision 字段仍为旧的 zj-2026-11-25，待修）",
+      "status": "已定型但含 1 处已知不同步"
+    },
+    {
+      "path": "scripts/discover-county-sources.mjs",
+      "description": "县级来源发现",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/diagnose-adjacency.mjs",
+      "description": "邻接关系诊断",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/verify-file-protocol.mjs",
+      "description": "file:// 协议下完整功能验证（npm run test:file-protocol）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/verify-modes.mjs",
+      "description": "训练模式验证（npm run test:modes）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/test-cross-browser.mjs",
+      "description": "跨浏览器验证",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/test-local-vault.mjs",
+      "description": "本地数据仓测试（npm run test:vault）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/capture-views.mjs",
+      "description": "视图截图",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/release-local.mjs",
+      "description": "本地发布",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/install-local.mjs",
+      "description": "本地安装（含 --create-shortcut）",
+      "status": "已定型"
+    },
+    {
+      "path": "scripts/start-local.mjs",
+      "description": "启动本地服务（npm start）",
+      "status": "已定型"
+    }
+  ],
+  "documentFiles": [
+    {
+      "path": "PROGRESS.md",
+      "size": "28.4 KB (29,061 bytes)",
+      "description": "项目总进度：用户目标锚点、已确认决策、逐阶段检查点、已知缺口",
+      "status": "持续更新"
+    },
+    {
+      "path": "README.md",
+      "size": "9.0 KB (9,224 bytes)",
+      "description": "工程说明与运行方式",
+      "status": "当前版本"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "size": "6.1 KB (6,248 bytes)",
+      "description": "架构说明",
+      "status": "当前版本"
+    },
+    {
+      "path": "docs/2b-3-shandong-fujian-report.md",
+      "size": "19.9 KB (20,368 bytes)",
+      "description": "2b-3 批次完整报告：状态表、对称性清单、待回填清单、疑点说明、门禁输出、逐句支撑自查",
+      "status": "已生成"
+    },
+    {
+      "path": "docs/handoff-2b3-followup.md",
+      "size": "8.8 KB (9,044 bytes)",
+      "description": "交接文档落地报告：可达性检查脚本能力与结果、合肥/宿州由来补齐、仍需用户决定的 5 项",
+      "status": "已生成"
+    },
+    {
+      "path": "docs/source-accessibility-report-2b3.json",
+      "size": "机器生成",
+      "description": "2b-3 的 27 个单位 63 个来源的可达性报告：26 https 直通 / 1 仅 http / 0 需替代 / 0 浏览器假阳性",
+      "status": "已生成"
+    },
+    {
+      "path": "docs/source-accessibility-report-2b4.json",
+      "size": "机器生成",
+      "description": "2b-4 的 39 个市府候选预检：34 https 可用 / 4 仅 http / 1 需替代（唐山 405/412）/ 0 超时",
+      "status": "已生成"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "src/test/data.test.ts",
+      "description": "区划数据一致性"
+    },
+    {
+      "path": "src/test/level-contract.test.ts",
+      "description": "层级契约"
+    },
+    {
+      "path": "src/test/questions.test.ts",
+      "description": "题目生成"
+    },
+    {
+      "path": "src/test/dictation.test.ts",
+      "description": "听写匹配"
+    },
+    {
+      "path": "src/test/progress.test.ts",
+      "description": "进度记录"
+    },
+    {
+      "path": "src/test/app-runtime.test.ts",
+      "description": "运行时"
+    },
+    {
+      "path": "src/test/cross-platform.test.ts",
+      "description": "跨平台"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "description": "测试环境"
+    }
+  ],
+  "runtimeDirectories": [
+    {
+      "path": "local-runtime/",
+      "description": "本地服务器与启动器（server.mjs / desktop-launcher.mjs / vault-core.mjs），支撑 file:// 之外的本机打开方式",
+      "status": "当前版本"
+    },
+    {
+      "path": "个人数据/",
+      "description": "运行时用户数据（进度、操作日志、自动备份、运行日志）；被 .gitignore 忽略",
+      "status": "运行时生成"
+    },
+    {
+      "path": "work/source-cache/",
+      "description": "348 个已缓存的来源页正文（3.0 MB），写内容时的取材依据；被 .gitignore 忽略",
+      "status": "工具产物，可重建"
+    },
+    {
+      "path": "raw/cn-districts/",
+      "description": "DataV 县级几何原始响应缓存；被 .gitignore 忽略",
+      "status": "工具产物，可重建"
+    }
+  ],
+  "missingFiles": [
+    "任务书所列的 scripts/audit-assertions.mjs / audit-neighbors.mjs / audit-sources.mjs / audit-completeness.mjs 在仓库中不存在——其职能已由 check-content.mjs（覆盖率/来源/邻接/方位/mentions/去重）、verify-sources.mjs（浏览器逐句核来源）、audit-claims.mjs（断言覆盖）、check-data.mjs（数据完整性）承担，勿重复创建",
+    "任务书所列的 data/regions.json / data/content.json / data/vehicles.json 不存在——实际为 src/data/regions.generated.json、src/data/content/*.json（5 个按省拆分）、src/data/plate-codes.csv",
+    "任务书所列的 docs/PROMPT_2b3_shandong_fujian.md 不在本仓库内（它是外部派单文件，非仓库产物）；仓库内的对应产物是 docs/2b-3-shandong-fujian-report.md",
+    "src/data/content/shandong.json 中没有「山东省」省级条目（省级卡片因官方站 https 不可用而未建），如后续补建需新增来源",
+    "docs/ 下缺少一份覆盖 2a/2b-1/2b-2 三批的汇总报告（只有 2b-3 与交接落地两份）"
+  ],
+  "countsSummary": {
+    "scriptsMjs": 33,
+    "unitTestFiles": 8,
+    "contentFiles": 5,
+    "contentEntries": 71,
+    "contentSources": 139,
+    "sourceCacheFiles": 348,
+    "gitCommits": 15
+  }
+}

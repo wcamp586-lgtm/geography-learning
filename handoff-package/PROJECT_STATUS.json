@@ -1,0 +1,153 @@
+{
+  "projectName": "经纬记",
+  "repository": "/Users/fengzhao/WorkBuddy/2026-11-24-15-00-20/geography-memo",
+  "lastUpdate": "2026-11-27T00:40:00+08:00",
+  "currentPhase": "2b-4（河北 + 山西 + 河南，39 个地级单位）",
+  "currentPhaseStatus": "前置条件已就绪，尚未开工",
+  "projectGoal": "合并经纬记与星图远征，做成一个帮助记忆中国省市县行政区划与车牌的离线网页应用；中国线优先，美国州县放在最后（阶段 4）",
+  "completedPhases": [
+    {
+      "phase": "0",
+      "description": "跨平台化与工程基线（Vite + React + TS，单 HTML 离线交付，file:// 可运行）",
+      "unitsCompleted": 0,
+      "verifiedCount": 0,
+      "completedDate": "2026-11-24"
+    },
+    {
+      "phase": "0.5",
+      "description": "交互契约定型（neighbor-recall / dictation 模式、county 学习层级、统一 Question.kind）与 unslop 界面改造",
+      "unitsCompleted": 0,
+      "verifiedCount": 0,
+      "completedDate": "2026-11-24"
+    },
+    {
+      "phase": "1",
+      "description": "中国线数据扩展到县级（县级几何采集 2814 条、全国共享弧拓扑与精确邻接）",
+      "unitsCompleted": 2814,
+      "verifiedCount": 0,
+      "completedDate": "2026-11-25"
+    },
+    {
+      "phase": "2a",
+      "description": "浙江样例（1 省级 + 11 地级 = 12 条），并建立内容质量闸门与来源浏览器核验",
+      "unitsCompleted": 12,
+      "verifiedCount": 12,
+      "completedDate": "2026-11-25"
+    },
+    {
+      "phase": "2b-1",
+      "description": "江苏（1 省级 + 13 地级 = 14 条）",
+      "unitsCompleted": 14,
+      "verifiedCount": 14,
+      "completedDate": "2026-11-25"
+    },
+    {
+      "phase": "2b-2",
+      "description": "安徽 + 上海（安徽 1 省级 + 16 地级，上海 1 直辖市 = 18 条），含整批返工诚实化",
+      "unitsCompleted": 18,
+      "verifiedCount": 18,
+      "completedDate": "2026-11-26"
+    },
+    {
+      "phase": "2b-3",
+      "description": "山东（16 地级 + 县级市荣成市 = 17 条）+ 福建（1 省级 + 9 地级 = 10 条）",
+      "unitsCompleted": 27,
+      "verifiedCount": 27,
+      "completedDate": "2026-11-26"
+    },
+    {
+      "phase": "2b-3 后续",
+      "description": "交接落地：源页可达性检查脚本 + 补齐合肥/宿州「由来」",
+      "unitsCompleted": 2,
+      "verifiedCount": 2,
+      "completedDate": "2026-11-26"
+    }
+  ],
+  "currentTask": {
+    "phase": "2b-4",
+    "description": "河北（11 地级）+ 山西（11 地级）+ 河南（17 地级）= 39 个地级单位",
+    "totalUnits": 39,
+    "completedUnits": 0,
+    "status": "待开始",
+    "preconditionsReady": [
+      "scripts/check-source-accessibility.mjs 已就绪：39 个市府候选中 34 个 https 可用、4 个仅 http、唐山市整站 405/412 需人工另找源（见 docs/source-accessibility-report-2b4.json）",
+      "scripts/anchor-directions.mjs 可算拓扑邻接 + 实测方位",
+      "scripts/verify-sources.mjs 可用真实浏览器逐句核对来源",
+      "scripts/symmetry-report-batch.mjs 可出跨省对称性报告与待回填清单"
+    ],
+    "note": "任务书原写「2b-4 = 河北 + 山西 + 河南」，三地合计 39 个地级单位（河北 11、山西 11、河南 17）"
+  },
+  "dataStatus": {
+    "totalProvinces": 34,
+    "totalPrefectures": 333,
+    "totalCounties": 2814,
+    "totalPlateAssignments": 348,
+    "contentVerified": 71,
+    "contentVerifiedScope": "已建立内容条目的单位数（含 5 省级 + 65 地级 + 1 县级）",
+    "contentPending": 268,
+    "contentPendingScope": "333 个地级单位中尚未建立内容条目的数量；与 contentVerified 口径不同，不可直接相加",
+    "contentPendingByLevel": {
+      "province": 29,
+      "prefecture": 268,
+      "county": 2813,
+      "totalUnits": 3181
+    },
+    "contentBreakdown": {
+      "provinceLevel": 5,
+      "prefectureLevel": 65,
+      "countyLevel": 1,
+      "note": "地级覆盖率 65/333；县级仅荣成市 1 条（2814 个县级中）"
+    },
+    "provincesCovered": [
+      "浙江省",
+      "江苏省",
+      "安徽省",
+      "上海市",
+      "福建省",
+      "山东省（仅地级，无省级卡片）"
+    ],
+    "vehicleDataStatus": "348 个车牌分配中 331 个 newIssueStatus=unknown、318 个 confidence=dataset；≈95% 待核验",
+    "geometryStatus": "县级几何 2814 条已完成（county-geometry.generated.json 7.1 MB）",
+    "topologyStatus": "全国共享弧拓扑已完成，县级平均邻接 5.61，6 个县级孤立"
+  },
+  "contentQuality": {
+    "sources": 139,
+    "keywordFragments": 640,
+    "anchors": 326,
+    "landmarks": 266,
+    "mentions": 784,
+    "browserVerifiedSources": "139/139 通过",
+    "claimAudit": "239 条断言，0 缺口",
+    "sentenceSupport": "159/159 句有来源支撑，0 无支撑"
+  },
+  "knownIssues": [
+    "山东省省级卡片缺位：省情官方站（省政府 www/m.、省文旅厅、省统计局、济南市长清区）在真实浏览器下 https 全部不可用（ERR_SSL_VERSION_OR_CIPHER_MISMATCH / ERR_CERT_COMMON_NAME_INVALID / ERR_CONNECTION_CLOSED），http 可用但内容门禁只认 https；宁缺毋滥，故只建 16 张市级卡片",
+    "2b-3 跨省对称性仍有 21 条仅文字锚点待对方批次回填（涉及江西、广东两批尚未开工）",
+    "江苏→山东省的跨省锚点因山东省无省级条目而长期单向",
+    "浙江 59 句、江苏 50 句在 2b-3 的严格逐句规则下存在遗留缺口，尚未回头复核（会改动既有内容，需用户点头）",
+    "安徽合肥、宿州的「由来」目前引用安徽省水利厅页面（两个市级官网当时分别返回 521 / 405），市级站点恢复后建议换回市政府原页",
+    "福建省级地标与部分市级地标字面重名，与「一个地标只在一张卡片」的自定规则冲突，待用户裁决",
+    "枣庄、东营没有「专名来历」段，官方可核验页里确实没有字面来源",
+    "Content.status 仅条目级，无法表达段落级 pending；合肥/宿州由来以字段缺省表现",
+    "图谱页 src/views/AtlasView.tsx:103 拦截直辖市，点「上海市」无反应（训练页数据正常）",
+    "build-regions.mjs 生成的 contentRevision 仍显示旧的 zj-2026-11-25，与实际内容库不同步",
+    "verify-sources 对政府站点的瞬时限流可能误报（本项目曾观测到连续三轮 74/74、74/74、72/74）",
+    "地级 neighbors 中含直辖市的省级 id，与「同级单位」注释略有不严谨",
+    "车牌新发状态与来源可信度仍是最大缺口（阶段 2 之后统一处理）",
+    "县级内容 2814 个县级单位几乎全缺内容（当前仅荣成市 1 条）"
+  ],
+  "git": {
+    "head": "cbc9dbdb572362efede49becacd1fa39899047c7",
+    "headDate": "2026-11-26T20:23:28+08:00",
+    "headMessage": "交接文档落地：源页可达性检查脚本 + 补齐合肥宿州由来",
+    "workingTree": "干净",
+    "totalCommits": 15
+  },
+  "environment": {
+    "node": "v22.22.2",
+    "packageManager": "npm",
+    "browser": "本机 ms-playwright 缓存中的 Google Chrome for Testing (arm64)",
+    "platform": "macOS 优先，Windows 保留兼容",
+    "delivery": "单 HTML，file:// 下可完整运行；不打包安装包"
+  }
+}
